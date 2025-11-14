@@ -43,6 +43,13 @@ export default function LoginPage() {
     <Layout headerProps={{ hide: true }}>
       <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-8">
         <div className="w-full max-w-sm">
+          <div className="mb-6 flex justify-center">
+            <img
+              src="/images/logo-broffee-full.png"
+              alt="Broffee"
+              className="h-[100px] w-auto"
+            />
+          </div>
           <Card>
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold">Connexion</CardTitle>

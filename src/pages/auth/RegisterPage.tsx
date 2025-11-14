@@ -47,7 +47,14 @@ export default function RegisterPage() {
   return (
     <Layout headerProps={{ hide: true }}>
       <div className="bg-background flex min-h-screen items-center justify-center px-8 py-12 sm:px-6 lg:px-8">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-sm">
+          <div className="mb-6 flex justify-center">
+            <img
+              src="/images/logo-broffee-full.png"
+              alt="Broffee"
+              className="h-[100px] w-auto"
+            />
+          </div>
           <Card>
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold">Inscription</CardTitle>
