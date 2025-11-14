@@ -44,21 +44,24 @@ export default function LoginPage() {
       <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-4 sm:px-6">
         <div className="w-full max-w-sm">
           <Card>
-            <CardHeader className="space-y-1 text-center">
+            <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold">Connexion</CardTitle>
               <CardDescription>
                 Entrez vos identifiants pour accéder à votre compte
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-16"
+              >
                 {error && (
                   <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                     {error}
                   </div>
                 )}
 
-                <div className="space-y-2">
+                <div>
                   <Label htmlFor="username">Nom d'utilisateur</Label>
                   <Input
                     id="username"
@@ -75,7 +78,7 @@ export default function LoginPage() {
                   )}
                 </div>
 
-                <div className="space-y-2">
+                <div>
                   <Label htmlFor="password">Mot de passe</Label>
                   <div className="relative">
                     <Input
@@ -101,14 +104,12 @@ export default function LoginPage() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <Link
-                    to="/forgot-password"
-                    className="text-primary text-sm hover:underline"
-                  >
-                    Mot de passe oublié ?
-                  </Link>
-                </div>
+                <Link
+                  to="/forgot-password"
+                  className="text-primary mt-[-8px] ml-auto text-sm hover:underline"
+                >
+                  Mot de passe oublié ?
+                </Link>
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? 'Connexion...' : 'Se connecter'}

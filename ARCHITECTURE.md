@@ -482,7 +482,7 @@ Voir `src/config/routes.tsx` pour la configuration complète des routes avec leu
 ### Variables d'Environnement
 
 ```env
-VITE_API_BASE_URL=http://localhost:3001/
+VITE_API_BASE_URL=http://localhost:3001
 VITE_APP_NAME=Broffee
 VITE_ENABLE_DEV_TOOLS=true
 ```

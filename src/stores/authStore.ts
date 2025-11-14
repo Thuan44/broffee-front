@@ -57,7 +57,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       localStorage.setItem('auth_user', JSON.stringify(response.user));
       set({
         user: response.user,
-        token: response.token,
+        token: response.access_token,
         isAuthenticated: true,
         isLoading: false,
         error: null,
@@ -82,7 +82,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       localStorage.setItem('auth_user', JSON.stringify(response.user));
       set({
         user: response.user,
-        token: response.token,
+        token: response.access_token,
         isAuthenticated: true,
         isLoading: false,
         error: null,
@@ -123,7 +123,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       localStorage.setItem('auth_user', JSON.stringify(response.user));
       set({
         user: response.user,
-        token: response.token,
+        token: response.access_token,
         isAuthenticated: true,
       });
     } catch (error) {

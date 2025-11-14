@@ -44,21 +44,24 @@ export default function RegisterPage() {
       <div className="bg-background flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md">
           <Card>
-            <CardHeader className="space-y-1 text-center">
+            <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold">Inscription</CardTitle>
               <CardDescription>
                 Créez un compte pour commencer à explorer les cafés
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-16"
+              >
                 {error && (
                   <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                     {error}
                   </div>
                 )}
 
-                <div className="space-y-2">
+                <div>
                   <Label htmlFor="name">Nom</Label>
                   <Input
                     id="name"
@@ -75,7 +78,7 @@ export default function RegisterPage() {
                   )}
                 </div>
 
-                <div className="space-y-2">
+                <div>
                   <Label htmlFor="username">Nom d'utilisateur</Label>
                   <Input
                     id="username"
@@ -92,7 +95,7 @@ export default function RegisterPage() {
                   )}
                 </div>
 
-                <div className="space-y-2">
+                <div>
                   <Label htmlFor="password">Mot de passe</Label>
                   <div className="relative">
                     <Input
