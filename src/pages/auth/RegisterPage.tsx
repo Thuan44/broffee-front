@@ -45,7 +45,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <Layout>
+    <Layout headerProps={{ hide: true }}>
       <div className="bg-background flex min-h-screen items-center justify-center px-8 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md">
           <Card>

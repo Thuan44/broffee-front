@@ -8,9 +8,8 @@ export interface LayoutProps {
 export function Layout({ children, headerProps }: LayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      {headerProps && <Header {...headerProps} />}
+      {headerProps && !headerProps.hide && <Header {...headerProps} />}
       <main className="flex-1">{children}</main>
     </div>
   );
 }
-

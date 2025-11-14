@@ -40,7 +40,7 @@ export default function LoginPage() {
   };
 
   return (
-    <Layout>
+    <Layout headerProps={{ hide: true }}>
       <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-8">
         <div className="w-full max-w-sm">
           <Card>
