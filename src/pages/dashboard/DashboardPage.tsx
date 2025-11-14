@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../../stores/authStore';
 import {
   Plus,
   ArrowRight,
@@ -59,11 +60,25 @@ function ActionButton({ label, icon, onClick }: ActionButtonProps) {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const { user } = useAuthStore();
 
   return (
     <Layout>
       <div className="page-container container">
         <div className="flex flex-col gap-32">
+          <div className="flex w-full flex-col">
+            <h3 className="title-1 mb-8 text-center">
+              Bonjour{' '}
+              {user && (
+                <span className="border-secondary/10 bg-secondary/10 rounded-sm border-1 px-8 py-4">
+                  {user.username}
+                </span>
+              )}
+            </h3>
+            <p className="text-center text-sm text-gray-500">
+              Bienvenue sur votre tableau de bord
+            </p>
+          </div>
           <div className="mb-8 flex justify-center">
             <CustomLink
               to="/ajouter-cafe"
@@ -71,7 +86,7 @@ export default function DashboardPage() {
               size="lg"
               className="flex gap-8 rounded-md p-8 text-sm"
             >
-              <Plus className="size-16" /> Ajouter un café
+              <Plus className="size-5" /> Ajouter un café
             </CustomLink>
           </div>
 

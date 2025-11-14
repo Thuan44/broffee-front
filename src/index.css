@@ -53,6 +53,7 @@
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #4D4D4D;
 }
 
 .container {
@@ -64,5 +65,5 @@ body {
 }
 
 .title-1 {
-  @apply text-3xl;
+  @apply text-2xl font-bold;
 }
