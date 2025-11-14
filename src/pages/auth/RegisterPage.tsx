@@ -57,7 +57,7 @@ export default function RegisterPage() {
           </div>
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold">Inscription</CardTitle>
+              <CardTitle className="title-1 lg:mb-8">Inscription</CardTitle>
               <CardDescription>
                 Créez un compte pour commencer à explorer les cafés
               </CardDescription>

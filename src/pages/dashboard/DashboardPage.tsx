@@ -65,8 +65,8 @@ export default function DashboardPage() {
   return (
     <Layout>
       <div className="page-container container">
-        <div className="flex flex-col gap-32">
-          <div className="flex w-full flex-col">
+        <div className="flex flex-col gap-16">
+          <div className="mb-16 flex w-full flex-col">
             <h3 className="title-1 mb-8 text-center">
               Bonjour{' '}
               {user && (

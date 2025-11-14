@@ -52,7 +52,7 @@ export default function LoginPage() {
           </div>
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold">Connexion</CardTitle>
+              <CardTitle className="title-1 lg:mb-8">Connexion</CardTitle>
               <CardDescription>
                 Entrez vos identifiants pour accéder à votre compte
               </CardDescription>

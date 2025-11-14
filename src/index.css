@@ -66,4 +66,8 @@ body {
 
 .title-1 {
   @apply text-2xl font-bold;
+
+  @media (min-width: 1024px) {
+    @apply text-4xl;
+  }
 }
