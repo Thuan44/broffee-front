@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuthStore } from '../../stores/authStore';
 import { loginSchema, type LoginFormData } from '../../utils/validators';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -18,7 +18,7 @@ import { Layout } from '../../components/layout/Layout';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login, isLoading, error, clearError } = useAuth();
+  const { login, isLoading, error, clearError } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -41,7 +41,7 @@ export default function LoginPage() {
 
   return (
     <Layout>
-      <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-4 sm:px-6">
+      <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-8">
         <div className="w-full max-w-sm">
           <Card>
             <CardHeader className="text-center">

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuthStore } from '@/stores/authStore';
 import { registerSchema, type RegisterFormData } from '@/utils/validators';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,12 @@ import { Layout } from '@/components/layout/Layout';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const { register: registerUser, isLoading, error, clearError } = useAuth();
+  const {
+    register: registerUser,
+    isLoading,
+    error,
+    clearError,
+  } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -41,7 +46,7 @@ export default function RegisterPage() {
 
   return (
     <Layout>
-      <div className="bg-background flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+      <div className="bg-background flex min-h-screen items-center justify-center px-8 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md">
           <Card>
             <CardHeader className="text-center">
