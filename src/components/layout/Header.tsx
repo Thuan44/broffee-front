@@ -22,7 +22,7 @@ export function Header({ title, showBack, actions }: HeaderProps) {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/connexion');
   };
 
   return (

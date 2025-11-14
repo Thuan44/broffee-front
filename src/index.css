@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -8,7 +9,7 @@
   --color-black: #4D4D4D;
 
   /* Typography */
-  --font-family-base: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-family-base: Plus Jakarta Sans, system-ui, Avenir, Helvetica, Arial, sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -33,6 +34,7 @@
   --spacing-40: 40px;
   --spacing-48: 48px;
   --spacing-56: 56px;
+  --spacing-60: 60px;
 
   /* Breakpoints */
   --breakpoint-sm: 640px;
@@ -49,10 +51,18 @@
   --max-width-2xl: 1536px;
 }
 
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
 .container {
   padding: 0 16px;
 }
 
 .page-container {
-  padding: 60px 16px;
+  @apply mx-auto py-60 px-16;
+}
+
+.title-1 {
+  @apply text-3xl;
 }

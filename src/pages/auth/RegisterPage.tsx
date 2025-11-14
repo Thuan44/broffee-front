@@ -38,7 +38,7 @@ export default function RegisterPage() {
     clearError();
     try {
       await registerUser(data);
-      navigate('/dashboard');
+      navigate('/');
     } catch (err) {
       // Error is handled by the store
     }
@@ -141,7 +141,7 @@ export default function RegisterPage() {
               <div className="mt-6 text-center text-sm">
                 <span className="text-gray-600">Déjà un compte ? </span>
                 <Link
-                  to="/login"
+                  to="/connexion"
                   className="text-primary font-medium hover:underline"
                 >
                   Se connecter

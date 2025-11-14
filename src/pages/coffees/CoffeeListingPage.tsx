@@ -12,7 +12,7 @@ export default function CoffeeListingPage() {
   return (
     <Layout>
       <div className="page-container container">
-        <h1>Liste des cafés</h1>
+        <h1 className="font-jakarta text-3xl font-bold">Liste des cafés</h1>
       </div>
     </Layout>
   );

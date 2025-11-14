@@ -145,12 +145,12 @@ export const routerRoutes: RouteObject[] = routes.map((route) => ({
 /**
  * Route par défaut (redirection)
  */
-export const defaultRoute = '/dashboard';
+export const defaultRoute = '/';
 
 /**
  * Route de fallback (404)
  */
-export const notFoundRoute = '/dashboard';
+export const notFoundRoute = '/';
 
 /**
  * Routes publiques (accessibles sans authentification)

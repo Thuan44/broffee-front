@@ -142,9 +142,9 @@ broffee-front/
 
 ## Pages
 
-### 1. LoginPage (`/login`)
+### 1. LoginPage (`/connexion`)
 
-- **Route**: `/login`
+- **Route**: `/connexionn`
 - **Props**: Aucune
 - **Description**: Page de connexion avec formulaire username/password
 - **Composants utilisés**:
@@ -152,9 +152,9 @@ broffee-front/
   - Formulaire de connexion (shadcn-ui)
   - Lien vers RegisterPage
 
-### 2. RegisterPage (`/register`)
+### 2. RegisterPage (`/inscription`)
 
-- **Route**: `/register`
+- **Route**: `/inscription`
 - **Props**: Aucune
 - **Description**: Page d'inscription avec formulaire complet
 - **Composants utilisés**:
@@ -162,9 +162,9 @@ broffee-front/
   - Formulaire d'inscription (shadcn-ui)
   - Lien vers LoginPage
 
-### 3. DashboardPage (`/dashboard`)
+### 3. DashboardPage (`/`)
 
-- **Route**: `/dashboard`
+- **Route**: `/`
 - **Props**: Aucune
 - **Description**: Tableau de bord principal avec statistiques et aperçu
 - **Composants utilisés**:

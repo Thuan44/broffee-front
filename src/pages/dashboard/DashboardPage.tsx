@@ -42,7 +42,7 @@ export default function DashboardPage() {
 
   return (
     <Layout>
-      <div className="page-container container mx-auto px-4 py-6">
+      <div className="page-container container">
         <div className="flex flex-col gap-32">
           <div className="mb-8 flex justify-center">
             <CustomLink
