@@ -27,7 +27,7 @@ export function Header({ title, showBack, actions }: HeaderProps) {
 
   return (
     <header className="bg-background sticky top-0 z-50 w-full border-b border-gray-200">
-      <div className="container mx-auto flex h-14 items-center justify-between px-4">
+      <div className="container mx-auto flex h-14 items-center justify-between">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center">
             <img
@@ -50,7 +50,7 @@ export function Header({ title, showBack, actions }: HeaderProps) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="h-9 w-9 p-0">
-                  <User className="size-32" />
+                  <User className="size-32 text-black" />
                   <span className="sr-only">Menu utilisateur</span>
                 </Button>
               </DropdownMenuTrigger>
