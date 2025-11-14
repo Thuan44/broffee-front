@@ -1,16 +1,36 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { Plus, ArrowRight, Image } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Plus,
+  ArrowRight,
+  Image,
+  Coffee,
+  MapPinHouse,
+  Timer,
+  MessagesSquare,
+} from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { CustomLink } from '@/components/ui/custom-link';
-
 interface StatCardProps {
   value: string;
   label: string;
+  icon: 'coffee' | 'map-pin-house' | 'timer' | 'messages-square';
 }
 
-function StatCard({ value, label }: StatCardProps) {
+function StatCard({ value, label, icon }: StatCardProps) {
+  const icons = {
+    coffee: Coffee,
+    'map-pin-house': MapPinHouse,
+    timer: Timer,
+    'messages-square': MessagesSquare,
+  };
+
+  const IconComponent = icons[icon];
+
   return (
-    <div className="border-primary/25 flex flex-col items-center justify-center rounded-lg border-1 bg-white/25 p-6 lg:h-[300px]">
+    <div className="border-primary/25 relative flex flex-col items-center justify-center rounded-lg border-1 bg-white/25 p-6 lg:h-[300px]">
+      {IconComponent && (
+        <IconComponent className="text-primary absolute top-16 left-16 size-24" />
+      )}
       <span className="text-4xl font-bold text-black lg:text-6xl">{value}</span>
       <span className="mt-2 text-center text-sm text-black lg:text-lg">
         {label}
@@ -56,10 +76,14 @@ export default function DashboardPage() {
           </div>
 
           <div className="mb-8 grid grid-cols-2 gap-16 lg:grid-cols-4">
-            <StatCard value="46" label="cafés" />
-            <StatCard value="13" label="lieux" />
-            <StatCard value="87h" label="passées" />
-            <StatCard value="17" label="sujets abordés" />
+            <StatCard value="46" label="cafés" icon="coffee" />
+            <StatCard value="13" label="lieux" icon="map-pin-house" />
+            <StatCard value="87h" label="passées" icon="timer" />
+            <StatCard
+              value="17"
+              label="sujets abordés"
+              icon="messages-square"
+            />
           </div>
 
           <div className="grid grid-cols-4 gap-16">

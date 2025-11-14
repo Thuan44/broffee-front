@@ -126,7 +126,7 @@ export default function LoginPage() {
               <div className="mt-6 text-center text-sm">
                 <span className="text-gray-600">Pas encore de compte ? </span>
                 <Link
-                  to="/register"
+                  to="/inscription"
                   className="text-primary font-medium hover:underline"
                 >
                   S'inscrire
