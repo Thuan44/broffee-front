@@ -1,15 +1,18 @@
 import { Header, HeaderProps } from './Header';
+import { Footer, FooterProps } from './Footer';
 
 export interface LayoutProps {
   children: React.ReactNode;
   headerProps?: HeaderProps;
+  footerProps?: FooterProps;
 }
 
-export function Layout({ children, headerProps }: LayoutProps) {
+export function Layout({ children, headerProps, footerProps }: LayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col">
-      {headerProps && !headerProps.hide && <Header {...headerProps} />}
+    <div className="bg-background flex min-h-screen flex-col">
+      {!headerProps?.hide && <Header {...headerProps} />}
       <main className="flex-1">{children}</main>
+      {!footerProps?.hide && <Footer {...footerProps} />}
     </div>
   );
 }

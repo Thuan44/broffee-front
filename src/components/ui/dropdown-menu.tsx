@@ -106,13 +106,27 @@ const DropdownMenuContent = ({
   className,
 }: DropdownMenuContentProps) => {
   const { open } = useDropdownMenu();
+  const [isVisible, setIsVisible] = React.useState(false);
 
-  if (!open) return null;
+  React.useEffect(() => {
+    if (open) {
+      setIsVisible(true);
+    } else {
+      const timer = setTimeout(() => setIsVisible(false), 200);
+      return () => clearTimeout(timer);
+    }
+  }, [open]);
+
+  if (!isVisible) return null;
 
   return (
     <div
       className={cn(
         'absolute z-50 mt-2 min-w-[8rem] overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg',
+        'transition-all duration-200',
+        open
+          ? 'scale-100 opacity-100'
+          : 'pointer-events-none scale-95 opacity-0',
         align === 'end' ? 'right-0' : 'left-0',
         className
       )}
@@ -148,7 +162,7 @@ const DropdownMenuItem = ({
     return React.cloneElement(children, {
       onClick: handleClick,
       className: cn(
-        'relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-gray-100 focus:bg-gray-100',
+        'relative flex cursor-pointer select-none items-center rounded-sm p-8 text-sm outline-none transition-colors hover:bg-gray-100 focus:bg-gray-100',
         className
       ),
     } as any);
@@ -159,7 +173,7 @@ const DropdownMenuItem = ({
       role="menuitem"
       onClick={handleClick}
       className={cn(
-        'relative flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm transition-colors outline-none select-none hover:bg-gray-100 focus:bg-gray-100',
+        'relative flex cursor-pointer items-center rounded-sm p-8 text-sm transition-colors outline-none select-none hover:bg-gray-100 focus:bg-gray-100',
         className
       )}
     >
