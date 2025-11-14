@@ -107,7 +107,7 @@ interface AuthState {
   user: User | null;
   token: string | null;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (username: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -121,7 +121,7 @@ export const useAuthStore = create<AuthState>()(
       isLoading: false,
 
       // Actions
-      login: async (email, password) => {
+      login: async (username, password) => {
         set({ isLoading: true });
         try {
           // ... logique

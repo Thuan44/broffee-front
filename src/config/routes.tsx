@@ -5,10 +5,10 @@ import { lazy } from 'react';
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
-const CafeListingPage = lazy(() => import('../pages/cafes/CafeListingPage'));
-const CafeDetailPage = lazy(() => import('../pages/cafes/CafeDetailPage'));
-const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
-const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
+// const CafeListingPage = lazy(() => import('../pages/cafes/CafeListingPage'));
+// const CafeDetailPage = lazy(() => import('../pages/cafes/CafeDetailPage'));
+// const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
+// const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
 /**
  * Configuration des routes de l'application
@@ -62,64 +62,64 @@ export const routes: RouteConfig[] = [
     title: 'Tableau de bord',
     description: 'Tableau de bord principal avec statistiques et aperçu',
   },
-  {
-    path: '/cafes',
-    component: CafeListingPage,
-    props: {
-      // Query params supportés:
-      // - search?: string (recherche textuelle)
-      // - minRating?: number (note minimale)
-      // - location?: string (coordonnées lat,lng)
-      // - page?: number (pagination)
-      // - limit?: number (nombre d'éléments par page)
-    },
-    isProtected: true,
-    layout: 'default',
-    title: 'Liste des cafés',
-    description: 'Liste de tous les cafés avec filtres et recherche',
-  },
-  {
-    path: '/cafes/:id',
-    component: CafeDetailPage,
-    props: {
-      // Route params:
-      // - id: string (ID du café)
-      // Query params supportés:
-      // - tab?: 'info' | 'photos' | 'reviews' (onglet actif)
-    },
-    isProtected: true,
-    layout: 'default',
-    title: 'Détails du café',
-    description:
-      "Page détaillée d'un café avec photos, évaluations et informations",
-  },
-  {
-    path: '/gallery',
-    component: GalleryPage,
-    props: {
-      // Query params supportés:
-      // - cafeId?: string (filtrer par café)
-      // - userId?: string (filtrer par utilisateur)
-      // - page?: number (pagination)
-      // - limit?: number (nombre d'éléments par page)
-    },
-    isProtected: true,
-    layout: 'default',
-    title: 'Galerie',
-    description: 'Galerie de photos des cafés',
-  },
-  {
-    path: '/settings',
-    component: SettingsPage,
-    props: {
-      // Query params supportés:
-      // - tab?: 'profile' | 'preferences' | 'account' (onglet actif)
-    },
-    isProtected: true,
-    layout: 'default',
-    title: 'Paramètres',
-    description: 'Paramètres utilisateur et préférences',
-  },
+  // {
+  //   path: '/cafes',
+  //   component: CafeListingPage,
+  //   props: {
+  //     // Query params supportés:
+  //     // - search?: string (recherche textuelle)
+  //     // - minRating?: number (note minimale)
+  //     // - location?: string (coordonnées lat,lng)
+  //     // - page?: number (pagination)
+  //     // - limit?: number (nombre d'éléments par page)
+  //   },
+  //   isProtected: true,
+  //   layout: 'default',
+  //   title: 'Liste des cafés',
+  //   description: 'Liste de tous les cafés avec filtres et recherche',
+  // },
+  // {
+  //   path: '/cafes/:id',
+  //   component: CafeDetailPage,
+  //   props: {
+  //     // Route params:
+  //     // - id: string (ID du café)
+  //     // Query params supportés:
+  //     // - tab?: 'info' | 'photos' | 'reviews' (onglet actif)
+  //   },
+  //   isProtected: true,
+  //   layout: 'default',
+  //   title: 'Détails du café',
+  //   description:
+  //     "Page détaillée d'un café avec photos, évaluations et informations",
+  // },
+  // {
+  //   path: '/gallery',
+  //   component: GalleryPage,
+  //   props: {
+  //     // Query params supportés:
+  //     // - cafeId?: string (filtrer par café)
+  //     // - userId?: string (filtrer par utilisateur)
+  //     // - page?: number (pagination)
+  //     // - limit?: number (nombre d'éléments par page)
+  //   },
+  //   isProtected: true,
+  //   layout: 'default',
+  //   title: 'Galerie',
+  //   description: 'Galerie de photos des cafés',
+  // },
+  // {
+  //   path: '/settings',
+  //   component: SettingsPage,
+  //   props: {
+  //     // Query params supportés:
+  //     // - tab?: 'profile' | 'preferences' | 'account' (onglet actif)
+  //   },
+  //   isProtected: true,
+  //   layout: 'default',
+  //   title: 'Paramètres',
+  //   description: 'Paramètres utilisateur et préférences',
+  // },
 ];
 
 /**

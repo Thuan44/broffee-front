@@ -144,7 +144,7 @@ broffee-front/
 
 - **Route**: `/login`
 - **Props**: Aucune
-- **Description**: Page de connexion avec formulaire email/password
+- **Description**: Page de connexion avec formulaire username/password
 - **Composants utilisés**:
   - `Header` (sans navigation)
   - Formulaire de connexion (shadcn-ui)
@@ -425,12 +425,12 @@ interface User {
 }
 
 interface LoginDto {
-  email: string;
+  username: string;
   password: string;
 }
 
 interface RegisterDto {
-  email: string;
+  username: string;
   password: string;
   name: string;
 }
@@ -482,7 +482,7 @@ Voir `src/config/routes.tsx` pour la configuration complète des routes avec leu
 ### Variables d'Environnement
 
 ```env
-VITE_API_BASE_URL=http://localhost:3000/api
+VITE_API_BASE_URL=http://localhost:3001/
 VITE_APP_NAME=Broffee
 VITE_ENABLE_DEV_TOOLS=true
 ```
