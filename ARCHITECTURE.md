@@ -35,6 +35,7 @@ broffee-front/
 │   │   ├── dashboard/
 │   │   │   └── DashboardPage.tsx      # Tableau de bord principal
 │   │   ├── cafes/
+│   │   │   ├── AddCoffePage.tsx       # Ajout d'un café
 │   │   │   ├── CafeListingPage.tsx    # Liste des cafés
 │   │   │   └── CafeDetailPage.tsx     # Détails d'un café
 │   │   ├── gallery/
@@ -44,6 +45,7 @@ broffee-front/
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Header.tsx              # En-tête de l'application
+│   │   │   ├── Footer.tsx              # Pied-de-page de l'application
 │   │   │   ├── Layout.tsx              # Layout principal avec Header
 │   │   │   └── ProtectedRoute.tsx      # Route protégée (auth)
 │   │   ├── cafe/

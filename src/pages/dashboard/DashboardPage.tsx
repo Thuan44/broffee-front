@@ -16,7 +16,9 @@ function StatCard({ value, label }: StatCardProps) {
         <span className="text-4xl font-bold text-black lg:text-6xl">
           {value}
         </span>
-        <span className="mt-2 text-center text-black lg:text-lg">{label}</span>
+        <span className="mt-2 text-center text-sm text-black lg:text-lg">
+          {label}
+        </span>
       </CardContent>
     </Card>
   );

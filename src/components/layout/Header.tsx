@@ -31,9 +31,9 @@ export function Header({ title, showBack, actions }: HeaderProps) {
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center">
             <img
-              src="/images/logo-broffee.svg"
+              src="/images/logo-broffee-full.png"
               alt="Broffee"
-              className="size-32"
+              className="h-32 w-auto"
             />
           </Link>
           {showBack && (
