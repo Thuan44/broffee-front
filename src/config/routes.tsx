@@ -5,8 +5,11 @@ import { lazy } from 'react';
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
-// const CafeListingPage = lazy(() => import('../pages/cafes/CafeListingPage'));
-// const CafeDetailPage = lazy(() => import('../pages/cafes/CafeDetailPage'));
+const AddCoffeePage = lazy(() => import('../pages/coffees/AddCoffeePage'));
+const CoffeeListingPage = lazy(
+  () => import('../pages/coffees/CoffeeListingPage')
+);
+// const CafeDetailPage = lazy(() => import('../pages/coffees/CafeDetailPage'));
 // const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
 // const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
@@ -34,7 +37,7 @@ export interface RouteConfig {
 export const routes: RouteConfig[] = [
   // Routes d'authentification (non protégées, layout minimal)
   {
-    path: '/login',
+    path: '/connexion',
     component: LoginPage,
     props: {},
     isProtected: false,
@@ -43,7 +46,7 @@ export const routes: RouteConfig[] = [
     description: "Page de connexion à l'application Broffee",
   },
   {
-    path: '/register',
+    path: '/inscription',
     component: RegisterPage,
     props: {},
     isProtected: false,
@@ -54,7 +57,7 @@ export const routes: RouteConfig[] = [
 
   // Routes principales (protégées, layout par défaut)
   {
-    path: '/dashboard',
+    path: '/',
     component: DashboardPage,
     props: {},
     isProtected: true,
@@ -62,22 +65,31 @@ export const routes: RouteConfig[] = [
     title: 'Tableau de bord',
     description: 'Tableau de bord principal avec statistiques et aperçu',
   },
-  // {
-  //   path: '/cafes',
-  //   component: CafeListingPage,
-  //   props: {
-  //     // Query params supportés:
-  //     // - search?: string (recherche textuelle)
-  //     // - minRating?: number (note minimale)
-  //     // - location?: string (coordonnées lat,lng)
-  //     // - page?: number (pagination)
-  //     // - limit?: number (nombre d'éléments par page)
-  //   },
-  //   isProtected: true,
-  //   layout: 'default',
-  //   title: 'Liste des cafés',
-  //   description: 'Liste de tous les cafés avec filtres et recherche',
-  // },
+  {
+    path: '/ajouter-cafe',
+    component: AddCoffeePage,
+    props: {},
+    isProtected: true,
+    layout: 'default',
+    title: 'Ajouter un café',
+    description: "Formulaire d'ajout d'un nouveau café",
+  },
+  {
+    path: '/cafes',
+    component: CoffeeListingPage,
+    props: {
+      // Query params supportés:
+      // - search?: string (recherche textuelle)
+      // - minRating?: number (note minimale)
+      // - location?: string (coordonnées lat,lng)
+      // - page?: number (pagination)
+      // - limit?: number (nombre d'éléments par page)
+    },
+    isProtected: true,
+    layout: 'default',
+    title: 'Liste des cafés',
+    description: 'Liste de tous les cafés avec filtres et recherche',
+  },
   // {
   //   path: '/cafes/:id',
   //   component: CafeDetailPage,

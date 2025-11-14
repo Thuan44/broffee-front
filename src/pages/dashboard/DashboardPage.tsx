@@ -1,8 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Plus, ArrowRight, Image } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { CustomLink } from '@/components/ui/custom-link';
 
 interface StatCardProps {
   value: string;
@@ -11,16 +10,12 @@ interface StatCardProps {
 
 function StatCard({ value, label }: StatCardProps) {
   return (
-    <Card className="bg-white/25">
-      <CardContent className="flex flex-col items-center justify-center p-6 lg:h-[300px]">
-        <span className="text-4xl font-bold text-black lg:text-6xl">
-          {value}
-        </span>
-        <span className="mt-2 text-center text-sm text-black lg:text-lg">
-          {label}
-        </span>
-      </CardContent>
-    </Card>
+    <div className="border-primary/25 flex flex-col items-center justify-center rounded-lg border-1 bg-white/25 p-6 lg:h-[300px]">
+      <span className="text-4xl font-bold text-black lg:text-6xl">{value}</span>
+      <span className="mt-2 text-center text-sm text-black lg:text-lg">
+        {label}
+      </span>
+    </div>
   );
 }
 
@@ -50,13 +45,14 @@ export default function DashboardPage() {
       <div className="page-container container mx-auto px-4 py-6">
         <div className="flex flex-col gap-32">
           <div className="mb-8 flex justify-center">
-            <Button
+            <CustomLink
+              to="/ajouter-cafe"
               variant="primary"
               size="lg"
-              className="size-48 rounded-md p-0"
+              className="flex gap-8 rounded-md p-8 text-sm"
             >
-              <Plus className="size-32" />
-            </Button>
+              <Plus className="size-16" /> Ajouter un café
+            </CustomLink>
           </div>
 
           <div className="mb-8 grid grid-cols-2 gap-16 lg:grid-cols-4">

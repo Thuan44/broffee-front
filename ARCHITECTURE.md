@@ -34,10 +34,10 @@ broffee-front/
 │   │   │   └── RegisterPage.tsx       # Page d'inscription
 │   │   ├── dashboard/
 │   │   │   └── DashboardPage.tsx      # Tableau de bord principal
-│   │   ├── cafes/
+│   │   ├── coffees/
 │   │   │   ├── AddCoffePage.tsx       # Ajout d'un café
-│   │   │   ├── CafeListingPage.tsx    # Liste des cafés
-│   │   │   └── CafeDetailPage.tsx     # Détails d'un café
+│   │   │   ├── CoffeeListingPage.tsx    # Liste des cafés
+│   │   │   └── CoffeeDetailPage.tsx     # Détails d'un café
 │   │   ├── gallery/
 │   │   │   └── GalleryPage.tsx         # Galerie de photos
 │   │   └── settings/

@@ -26,7 +26,7 @@ export function Header({ title, showBack, actions }: HeaderProps) {
   };
 
   return (
-    <header className="bg-background sticky top-0 z-50 w-full border-b border-gray-200">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
       <div className="container mx-auto flex h-14 items-center justify-between">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center">
