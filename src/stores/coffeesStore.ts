@@ -32,7 +32,7 @@ export const useCoffeeStore = create<CoffeesState>()(
         try {
           const response = await coffeeService.index();
           set({
-            coffees: response.coffees,
+            coffees: response,
             isLoading: false,
             error: null,
           });

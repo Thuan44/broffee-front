@@ -1,18 +1,33 @@
 import { Layout } from '@/components/layout/Layout';
-import { useCoffeeStore } from '../../stores/coffeesStore';
-import { useEffect } from 'react';
+import { useCoffees } from '@/hooks/useCoffees';
+import { CoffeeCard } from '@/components/coffees/CoffeeCard';
 
 export default function CoffeeListingPage() {
-  const { getCoffees } = useCoffeeStore();
-
-  useEffect(() => {
-    getCoffees();
-  }, [getCoffees]);
+  const { coffees, isLoading, error } = useCoffees();
 
   return (
     <Layout>
       <div className="page-container container">
-        <h3 className="text-2xl font-bold">Liste des cafés</h3>
+        <div className="flex flex-col gap-16">
+          <div className="mb-16 flex w-full flex-col">
+            <h3 className="title-1 mb-8 text-center">Vos cafés</h3>
+            <p className="text-center text-sm text-gray-500">
+              Voici la liste de tous les cafés que vous avez pris
+            </p>
+          </div>
+          {isLoading ? (
+            <div className="mt-60 flex items-center justify-center">
+              <div className="border-primary inline-block h-32 w-32 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
+              {coffees?.length > 0 &&
+                coffees.map((coffee) => (
+                  <CoffeeCard key={coffee.id} coffee={coffee} />
+                ))}
+            </div>
+          )}
+        </div>
       </div>
     </Layout>
   );

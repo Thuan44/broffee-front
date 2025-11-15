@@ -1,5 +1,7 @@
 export interface Coffee {
   id: string;
+  title: string;
+  image: string;
   location: string;
   date: string;
   start_time: string;
@@ -9,6 +11,4 @@ export interface Coffee {
   rating: number;
 }
 
-export interface CoffeeResponse {
-  coffee: Coffee;
-}
+export type CoffeesResponse = Coffee[];

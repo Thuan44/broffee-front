@@ -49,7 +49,7 @@ broffee-front/
 │   │   │   ├── Layout.tsx              # Layout principal avec Header
 │   │   │   └── ProtectedRoute.tsx      # Route protégée (auth)
 │   │   ├── cafe/
-│   │   │   ├── CafeCard.tsx            # Carte de présentation d'un café
+│   │   │   ├── CoffeeCard.tsx            # Carte de présentation d'un café
 │   │   │   └── CafeFilters.tsx         # Filtres pour la liste des cafés
 │   │   ├── photo/
 │   │   │   ├── PhotoGrid.tsx           # Grille de photos
@@ -173,7 +173,7 @@ broffee-front/
   - Statistiques (cards)
   - Liste récente de cafés
 
-### 4. CafeListingPage (`/cafes`)
+### 4. CoffeeListingPage (`/cafes`)
 
 - **Route**: `/cafes`
 - **Props**: Aucune (query params: `?search=...&filter=...`)
@@ -181,17 +181,17 @@ broffee-front/
 - **Composants utilisés**:
   - `Layout`
   - `CafeFilters`
-  - `CafeCard` (liste)
+  - `CoffeeCard` (liste)
   - `LoadingSpinner` / `EmptyState`
 
-### 5. CafeDetailPage (`/cafes/:id`)
+### 5. CoffeeDetailPage (`/cafes/:id`)
 
 - **Route**: `/cafes/:id`
 - **Props**: Route params: `{ id: string }`
 - **Description**: Page détaillée d'un café avec photos, évaluations, infos
 - **Composants utilisés**:
   - `Layout`
-  - `CafeCard` (détaillé)
+  - `CoffeeCard` (détaillé)
   - `PhotoGrid`
   - `RatingStars`
   - `ChatSummary` (si applicable)
@@ -233,11 +233,11 @@ broffee-front/
 - **Props**: `{ children: React.ReactNode; headerProps?: HeaderProps }`
 - **Description**: Layout principal qui englobe Header et contenu
 
-### Cafe Components
+### Coffee Components
 
-#### CafeCard
+#### CoffeeCard
 
-- **Fichier**: `src/components/cafe/CafeCard.tsx`
+- **Fichier**: `src/components/cafe/CoffeeCard.tsx`
 - **Props**: `{ cafe: Cafe; variant?: 'default' | 'detailed'; onClick?: () => void }`
 - **Description**: Carte de présentation d'un café avec image, nom, adresse, rating
 
