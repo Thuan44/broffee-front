@@ -1,3 +1,8 @@
+export interface Theme {
+  id: string;
+  name: string;
+}
+
 export interface Coffee {
   id: string;
   title: string;
@@ -9,6 +14,7 @@ export interface Coffee {
   summary?: string;
   complete_note: string;
   rating: number;
+  themes: Theme[];
 }
 
 export type CoffeesResponse = Coffee[];

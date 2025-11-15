@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react';
 import type { Coffee } from '@/types/api/coffee.types';
+import { Badge } from '@/components/ui/badge';
 
 interface CoffeeCardProps {
   coffee: Coffee;
@@ -45,6 +46,18 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
             </span>
           </div>
         )}
+        {coffee.themes && coffee.themes.length > 0 && (
+          <div className="absolute bottom-8 left-8 flex flex-wrap gap-8">
+            {coffee.themes.slice(0, 3).map((theme) => (
+              <Badge
+                key={theme.id}
+                className="min-w-[50px] bg-white/95 text-black hover:bg-white"
+              >
+                {theme.name}
+              </Badge>
+            ))}
+          </div>
+        )}
       </div>
       <div className="flex flex-col gap-12 p-16">
         <h3 className="text-lg font-bold text-black lg:text-xl">
@@ -54,14 +67,16 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
           {renderStars(coffee.rating)}
         </div>
         <p className="text-sm leading-relaxed text-black lg:text-base">
-          {coffee.summary?.slice(0, 200) +
-            (coffee.summary?.length > 200 ? '...' : '') ||
-            coffee.complete_note?.slice(0, 200) +
-              (coffee.complete_note?.length > 200 ? '...' : '') ||
-            '...'}
+          {coffee.summary
+            ? coffee.summary.slice(0, 200) +
+              (coffee.summary.length > 200 ? '...' : '')
+            : coffee.complete_note
+              ? coffee.complete_note.slice(0, 200) +
+                (coffee.complete_note.length > 200 ? '...' : '')
+              : '...'}
         </p>
         <div className="mt-auto flex justify-end">
-          <span className="text-xs text-gray-500 lg:text-sm">
+          <span className="mt-12 text-xs text-gray-500 lg:text-sm">
             {formatDate(coffee.date)}
           </span>
         </div>
