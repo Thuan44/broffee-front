@@ -9,7 +9,9 @@ const AddCoffeePage = lazy(() => import('../pages/coffees/AddCoffeePage'));
 const CoffeeListingPage = lazy(
   () => import('../pages/coffees/CoffeeListingPage')
 );
-// const CafeDetailPage = lazy(() => import('../pages/coffees/CafeDetailPage'));
+const CoffeeDetailPage = lazy(
+  () => import('../pages/coffees/CoffeeDetailPage')
+);
 // const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
 // const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
@@ -90,21 +92,21 @@ export const routes: RouteConfig[] = [
     title: 'Liste des cafés',
     description: 'Liste de tous les cafés avec filtres et recherche',
   },
-  // {
-  //   path: '/cafes/:id',
-  //   component: CafeDetailPage,
-  //   props: {
-  //     // Route params:
-  //     // - id: string (ID du café)
-  //     // Query params supportés:
-  //     // - tab?: 'info' | 'photos' | 'reviews' (onglet actif)
-  //   },
-  //   isProtected: true,
-  //   layout: 'default',
-  //   title: 'Détails du café',
-  //   description:
-  //     "Page détaillée d'un café avec photos, évaluations et informations",
-  // },
+  {
+    path: '/cafes/:id',
+    component: CoffeeDetailPage,
+    props: {
+      // Route params:
+      // - id: string (ID du café)
+      // Query params supportés:
+      // - tab?: 'info' | 'photos' | 'reviews' (onglet actif)
+    },
+    isProtected: true,
+    layout: 'default',
+    title: 'Détails du café',
+    description:
+      "Page détaillée d'un café avec photos, évaluations et informations",
+  },
   // {
   //   path: '/gallery',
   //   component: GalleryPage,

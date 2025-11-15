@@ -32,7 +32,7 @@ export default function CoffeeListingPage() {
   return (
     <Layout>
       <div className="page-container container">
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-16 lg:items-center">
           <div className="mb-16 flex w-full flex-col">
             <h3 className="title-1 mb-8 text-center">Vos cafés</h3>
             <p className="text-center text-sm text-gray-500">
@@ -43,18 +43,11 @@ export default function CoffeeListingPage() {
             <SearchBar
               onSearch={handleSearch}
               placeholder="Rechercher un café..."
+              className="lg:w-[500px]"
             />
           </div>
           <div className="relative mb-8">
-            <div
-              className="overflow-x-auto"
-              style={{
-                maskImage:
-                  'linear-gradient(to right, black calc(100% - 64px), transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to right, black calc(100% - 64px), transparent 100%)',
-              }}
-            >
+            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] [webkit-mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] lg:[mask-image:none] lg:[webkit-mask-image:none]">
               <div className="flex gap-3">
                 {THEMES.map((theme) => (
                   <Badge

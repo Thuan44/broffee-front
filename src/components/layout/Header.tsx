@@ -33,7 +33,7 @@ export function Header({ title, showBack, actions }: HeaderProps) {
             <img
               src="/images/logo-broffee-full.png"
               alt="Broffee"
-              className="h-32 w-auto"
+              className="h-40 w-auto"
             />
           </Link>
           {showBack && (

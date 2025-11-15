@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import type { Coffee } from '@/types/api/coffee.types';
 import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
 
 interface CoffeeCardProps {
   coffee: Coffee;
@@ -31,7 +32,10 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
   };
 
   return (
-    <div className="border-primary/25 flex flex-col overflow-hidden rounded-lg border-1 bg-white/25 shadow-sm">
+    <Link
+      to={`/cafes/${coffee.id}`}
+      className="border-primary/25 flex flex-col overflow-hidden rounded-lg border-1 bg-white/25 shadow-sm"
+    >
       <div className="relative h-[200px] w-full overflow-hidden lg:h-[250px]">
         <img
           src={coffee.image || 'https://picsum.photos/800'}
@@ -81,6 +85,6 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

@@ -50,9 +50,9 @@ function ActionButton({ label, icon, onClick }: ActionButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="bg-primary hover:bg-primary/90 col-span-4 flex w-full cursor-pointer items-center justify-between rounded-md p-16 text-left transition-colors md:col-span-2"
+      className="bg-primary hover:bg-primary/90 col-span-4 flex h-11 w-full cursor-pointer items-center justify-between rounded-md p-8 text-left transition-colors md:col-span-2"
     >
-      <span className="text-base font-medium text-white">{label}</span>
+      <span className="text-base text-sm font-medium text-white">{label}</span>
       <div className="text-white">{icon}</div>
     </button>
   );
