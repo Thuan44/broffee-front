@@ -2,12 +2,31 @@ import { Layout } from '@/components/layout/Layout';
 import { useCoffees } from '@/hooks/useCoffees';
 import { CoffeeCard } from '@/components/coffees/CoffeeCard';
 import { SearchBar } from '@/components/ui/searchbar';
+import { Badge } from '@/components/ui/badge';
+import { useState } from 'react';
+
+const THEMES = [
+  'Religion',
+  'Science',
+  'IA',
+  'Dev Web',
+  'Politique',
+  'Géopolitique',
+  'Technologie',
+  'Société',
+] as const;
 
 export default function CoffeeListingPage() {
   const { coffees, isLoading, error } = useCoffees();
+  const [activeBadge, setActiveBadge] = useState<string | null>(null);
 
   const handleSearch = (value: string) => {
     console.log(value);
+  };
+
+  const handleBadgeClick = (badge: string) => {
+    setActiveBadge(activeBadge === badge ? null : badge);
+    console.log(badge);
   };
 
   return (
@@ -25,6 +44,29 @@ export default function CoffeeListingPage() {
               onSearch={handleSearch}
               placeholder="Rechercher un café..."
             />
+          </div>
+          <div className="relative mb-8">
+            <div
+              className="overflow-x-auto"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, black calc(100% - 64px), transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, black calc(100% - 64px), transparent 100%)',
+              }}
+            >
+              <div className="flex gap-3">
+                {THEMES.map((theme) => (
+                  <Badge
+                    key={theme}
+                    active={activeBadge === theme}
+                    onClick={() => handleBadgeClick(theme)}
+                  >
+                    {theme}
+                  </Badge>
+                ))}
+              </div>
+            </div>
           </div>
           {isLoading ? (
             <div className="mt-60 flex items-center justify-center">

@@ -11,7 +11,7 @@ export function Layout({ children, headerProps, footerProps }: LayoutProps) {
   return (
     <div className="bg-background flex min-h-screen flex-col">
       {!headerProps?.hide && <Header {...headerProps} />}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-hidden">{children}</main>
       {!footerProps?.hide && <Footer {...footerProps} />}
     </div>
   );
