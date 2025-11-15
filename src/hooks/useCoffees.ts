@@ -1,19 +1,23 @@
 import { useEffect } from 'react';
 import { useCoffeeStore } from '@/stores/coffeesStore';
+import { useAuthStore } from '@/stores/authStore';
 
 export function useCoffees() {
-  const { coffees, getCoffees, isLoading, error, clearError } =
+  const { coffeesByUser, getCoffeesByUser, isLoading, error, clearError } =
     useCoffeeStore();
+  const { user } = useAuthStore();
 
   useEffect(() => {
-    getCoffees();
-  }, [getCoffees]);
+    if (user) {
+      getCoffeesByUser(user.id);
+    }
+  }, [getCoffeesByUser, user]);
 
   return {
-    coffees,
+    coffeesByUser,
     isLoading,
     error,
-    refetch: getCoffees,
+    refetch: getCoffeesByUser,
     clearError,
   };
 }

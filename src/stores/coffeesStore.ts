@@ -5,7 +5,9 @@ import type { Coffee } from '@/types/api/coffee.types';
 
 interface CoffeesState {
   coffees: Coffee[];
-  getCoffees: () => Promise<Coffee[]>;
+  coffeesByUser: Coffee[];
+  getCoffeesByUser: (userId: string) => Promise<Coffee[]>;
+  getAllCoffees: () => Promise<Coffee[]>;
   isLoading: boolean;
   error: string | null;
   clearError: () => void;
@@ -15,6 +17,7 @@ interface CoffeesState {
 const loadInitialState = () => {
   return {
     coffees: [],
+    coffeesByUser: [],
   };
 };
 
@@ -27,7 +30,29 @@ export const useCoffeeStore = create<CoffeesState>()(
       isLoading: false,
       error: null,
 
-      getCoffees: async () => {
+      getCoffeesByUser: async (userId: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          const response = await coffeeService.indexByUser(userId);
+          set({
+            coffeesByUser: response,
+            isLoading: false,
+            error: null,
+          });
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors du chargement des cafés';
+          set({
+            isLoading: false,
+            error: message,
+          });
+          throw error;
+        }
+      },
+
+      getAllCoffees: async () => {
         set({ isLoading: true, error: null });
         try {
           const response = await coffeeService.index();
