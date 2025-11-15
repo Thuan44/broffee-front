@@ -1,13 +1,142 @@
 import { Layout } from '@/components/layout/Layout';
 import { useParams } from 'react-router-dom';
+import { useCoffees } from '@/hooks/useCoffees';
+import { Star, MapPin, Calendar, Clock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  const options: Intl.DateTimeFormatOptions = {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  };
+  return date.toLocaleDateString('fr-FR', options);
+}
+
+function formatTime(timeString: string): string {
+  return timeString.slice(0, 5);
+}
 
 export default function CoffeeDetailPage() {
   const { id } = useParams();
+  const { coffees, isLoading } = useCoffees();
+
+  const coffee = coffees.find((c) => c.id === id);
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="page-container container">
+          <div className="mt-60 flex items-center justify-center">
+            <div className="border-primary inline-block h-32 w-32 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  if (!coffee) {
+    return (
+      <Layout>
+        <div className="page-container container">
+          <div className="mt-60 flex items-center justify-center">
+            <p className="text-lg text-gray-500">Café introuvable</p>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  const renderStars = (rating: number) => {
+    return Array.from({ length: 5 }, (_, index) => (
+      <Star
+        key={index}
+        className={`size-5 ${
+          index < rating
+            ? 'fill-yellow-400 text-yellow-400'
+            : 'fill-gray-300 text-gray-300'
+        }`}
+      />
+    ));
+  };
 
   return (
     <Layout>
-      <div className="page-container container">
-        <h1>Détails du café {id}</h1>
+      <div className="flex flex-col">
+        <div className="relative h-[300px] w-full overflow-hidden lg:h-[400px]">
+          <div className="absolute top-1/2 left-[20px] z-20 container flex h-[calc(100%-80px)] -translate-y-1/2 flex-col justify-between gap-12 lg:left-[40px]">
+            <h1 className="text-2xl font-bold text-white lg:text-3xl">
+              {coffee.title}
+            </h1>
+            {coffee.summary && (
+              <p className="text-base leading-relaxed text-white lg:text-lg">
+                {coffee.summary}
+              </p>
+            )}
+            {coffee.themes && coffee.themes.length > 0 && (
+              <div className="flex flex-wrap gap-8">
+                {coffee.themes.map((theme) => (
+                  <Badge
+                    key={theme.id}
+                    className="min-w-[50px] border border-gray-200 bg-white/95 text-black hover:bg-white"
+                  >
+                    {theme.name}
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
+          <img
+            src={coffee.image || 'https://picsum.photos/800'}
+            alt={coffee.title}
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/60 to-black/80" />
+        </div>
+
+        <div className="page-container container">
+          <div className="flex flex-col gap-32">
+            <div className="relative flex flex-col gap-12 rounded-lg border border-gray-200 bg-white/50 p-16">
+              <div className="absolute top-16 right-16 flex items-center gap-4">
+                {renderStars(coffee.rating)}
+              </div>
+
+              {coffee.location && (
+                <div className="flex items-center gap-8">
+                  <MapPin className="size-5 text-gray-600" />
+                  <span className="text-sm text-black lg:text-base">
+                    {coffee.location}
+                  </span>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
+                <div className="flex items-center gap-8">
+                  <Calendar className="size-5 text-gray-600" />
+                  <span className="text-sm text-black lg:text-base">
+                    {formatDate(coffee.date)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-8">
+                  <Clock className="size-5 text-gray-600" />
+                  <span className="text-sm text-black lg:text-base">
+                    De {formatTime(coffee.start_time)} à{' '}
+                    {formatTime(coffee.end_time)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {coffee.complete_note && (
+              <div className="flex flex-col gap-12">
+                <p className="text-base leading-relaxed whitespace-pre-wrap text-black lg:text-lg">
+                  {coffee.complete_note}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </Layout>
   );
