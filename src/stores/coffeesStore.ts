@@ -9,8 +9,15 @@ interface CoffeesState {
   total: number;
   page: number;
   limit: number;
-  getCoffeesByUser: (userId: string) => Promise<CoffeesResponse | null>;
-  getAllCoffees: () => Promise<CoffeesResponse | null>;
+  getCoffeesByUser: (
+    userId: string,
+    options?: { page?: number; limit?: number; search?: string }
+  ) => Promise<CoffeesResponse | null>;
+  getAllCoffees: (options?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+  }) => Promise<CoffeesResponse | null>;
   isLoading: boolean;
   error: string | null;
   clearError: () => void;
@@ -23,7 +30,7 @@ const loadInitialState = () => {
     coffeesByUser: [],
     total: 0,
     page: 1,
-    limit: 10,
+    limit: 8,
   };
 };
 
@@ -36,10 +43,13 @@ export const useCoffeeStore = create<CoffeesState>()(
       isLoading: false,
       error: null,
 
-      getCoffeesByUser: async (userId: string) => {
+      getCoffeesByUser: async (
+        userId: string,
+        options?: { page?: number; limit?: number; search?: string }
+      ) => {
         set({ isLoading: true, error: null });
         try {
-          const response = await coffeeService.indexByUser(userId);
+          const response = await coffeeService.indexByUser(userId, options);
           set({
             coffeesByUser: response.data,
             total: response.total,

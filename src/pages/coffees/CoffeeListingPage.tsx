@@ -27,9 +27,11 @@ export default function CoffeeListingPage() {
   } = useCoffees();
   const { user } = useAuthStore();
   const [activeBadge, setActiveBadge] = useState<string | null>(null);
+  const [search, setSearch] = useState<string>('');
+  const [page, setPage] = useState<number>(1);
 
   const handleSearch = (value: string) => {
-    console.log(value);
+    setSearch(value);
   };
 
   const handleBadgeClick = (badge: string) => {
@@ -39,9 +41,9 @@ export default function CoffeeListingPage() {
 
   useEffect(() => {
     if (user) {
-      getCoffeesByUser(user.id);
+      getCoffeesByUser(user.id, { search, page: 1 });
     }
-  }, [getCoffeesByUser, user]);
+  }, [getCoffeesByUser, user, search]);
 
   return (
     <Layout>
@@ -79,12 +81,15 @@ export default function CoffeeListingPage() {
             <div className="mt-60 flex items-center justify-center">
               <div className="border-primary inline-block h-32 w-32 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
             </div>
-          ) : (
+          ) : coffees.length > 0 ? (
             <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
-              {coffees?.length > 0 &&
-                coffees.map((coffee: Coffee) => (
-                  <CoffeeCard key={coffee.id} coffee={coffee} />
-                ))}
+              {coffees.map((coffee: Coffee) => (
+                <CoffeeCard key={coffee.id} coffee={coffee} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-60 flex items-center justify-center">
+              <p className="text-lg text-gray-500">Aucun café trouvé</p>
             </div>
           )}
         </div>

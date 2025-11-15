@@ -10,7 +10,11 @@ export class ApiClientError extends Error {
   status: number;
   errors?: Record<string, string[]>;
 
-  constructor(message: string, status: number, errors?: Record<string, string[]>) {
+  constructor(
+    message: string,
+    status: number,
+    errors?: Record<string, string[]>
+  ) {
     super(message);
     this.name = 'ApiClientError';
     this.status = status;
@@ -29,7 +33,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
         status: response.status,
       };
     }
-    throw new ApiClientError(errorData.message, errorData.status, errorData.errors);
+    throw new ApiClientError(
+      errorData.message,
+      errorData.status,
+      errorData.errors
+    );
   }
 
   return response.json();
@@ -83,4 +91,3 @@ export const apiClient = {
     return handleResponse<T>(response);
   },
 };
-
