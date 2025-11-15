@@ -17,4 +17,9 @@ export interface Coffee {
   themes: Theme[];
 }
 
-export type CoffeesResponse = Coffee[];
+export type CoffeesResponse = {
+  data: Coffee[];
+  total: number;
+  page: number;
+  limit: number;
+};

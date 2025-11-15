@@ -3,8 +3,9 @@ import { useCoffees } from '@/hooks/useCoffees';
 import { CoffeeCard } from '@/components/coffees/CoffeeCard';
 import { SearchBar } from '@/components/ui/searchbar';
 import { Badge } from '@/components/ui/badge';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Coffee } from '@/types/api/coffee.types';
+import { useAuthStore } from '@/stores/authStore';
 
 const THEMES = [
   'Religion',
@@ -18,7 +19,13 @@ const THEMES = [
 ] as const;
 
 export default function CoffeeListingPage() {
-  const { coffeesByUser: coffees, isLoading, error } = useCoffees();
+  const {
+    coffeesByUser: coffees,
+    getCoffeesByUser,
+    isLoading,
+    error,
+  } = useCoffees();
+  const { user } = useAuthStore();
   const [activeBadge, setActiveBadge] = useState<string | null>(null);
 
   const handleSearch = (value: string) => {
@@ -29,6 +36,12 @@ export default function CoffeeListingPage() {
     setActiveBadge(activeBadge === badge ? null : badge);
     console.log(badge);
   };
+
+  useEffect(() => {
+    if (user) {
+      getCoffeesByUser(user.id);
+    }
+  }, [getCoffeesByUser, user]);
 
   return (
     <Layout>

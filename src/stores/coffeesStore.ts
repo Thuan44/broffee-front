@@ -1,13 +1,16 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { coffeeService } from '@/services/api/coffee.service';
-import type { Coffee } from '@/types/api/coffee.types';
+import type { Coffee, CoffeesResponse } from '@/types/api/coffee.types';
 
 interface CoffeesState {
   coffees: Coffee[];
   coffeesByUser: Coffee[];
-  getCoffeesByUser: (userId: string) => Promise<Coffee[]>;
-  getAllCoffees: () => Promise<Coffee[]>;
+  total: number;
+  page: number;
+  limit: number;
+  getCoffeesByUser: (userId: string) => Promise<CoffeesResponse | null>;
+  getAllCoffees: () => Promise<CoffeesResponse | null>;
   isLoading: boolean;
   error: string | null;
   clearError: () => void;
@@ -18,6 +21,9 @@ const loadInitialState = () => {
   return {
     coffees: [],
     coffeesByUser: [],
+    total: 0,
+    page: 1,
+    limit: 10,
   };
 };
 
@@ -35,7 +41,10 @@ export const useCoffeeStore = create<CoffeesState>()(
         try {
           const response = await coffeeService.indexByUser(userId);
           set({
-            coffeesByUser: response,
+            coffeesByUser: response.data,
+            total: response.total,
+            page: response.page,
+            limit: response.limit,
             isLoading: false,
             error: null,
           });
@@ -57,7 +66,7 @@ export const useCoffeeStore = create<CoffeesState>()(
         try {
           const response = await coffeeService.index();
           set({
-            coffees: response,
+            coffees: response.data,
             isLoading: false,
             error: null,
           });

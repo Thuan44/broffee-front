@@ -20,7 +20,7 @@ function formatTime(timeString: string): string {
 
 export default function CoffeeDetailPage() {
   const { id } = useParams();
-  const { coffees, isLoading } = useCoffees();
+  const { coffeesByUser: coffees, isLoading } = useCoffees();
 
   const coffee = coffees.find((c) => c.id === id);
 
@@ -65,14 +65,20 @@ export default function CoffeeDetailPage() {
     <Layout>
       <div className="flex flex-col">
         <div className="relative h-[300px] w-full overflow-hidden lg:h-[400px]">
-          <div className="absolute top-1/2 left-[20px] z-20 container flex h-[calc(100%-80px)] -translate-y-1/2 flex-col justify-between gap-12 lg:left-[40px]">
+          <div className="absolute top-1/2 left-[10px] z-20 container flex h-[calc(100%-80px)] w-[calc(100%-20px)] -translate-y-1/2 flex-col justify-between gap-12 lg:left-[20px] lg:left-[40px]">
             <h1 className="text-2xl font-bold text-white lg:text-3xl">
               {coffee.title}
             </h1>
             {coffee.summary && (
-              <p className="text-base leading-relaxed text-white lg:text-lg">
-                {coffee.summary}
-              </p>
+              <>
+                <p className="hidden text-base text-sm leading-relaxed text-white lg:block lg:text-lg">
+                  {coffee.summary}
+                </p>
+                <p className="text-base text-sm leading-relaxed text-white lg:hidden lg:text-lg">
+                  {coffee.summary.slice(0, 200)}
+                  {coffee.summary.length > 200 && '...'}
+                </p>
+              </>
             )}
             {coffee.themes && coffee.themes.length > 0 && (
               <div className="flex flex-wrap gap-8">
