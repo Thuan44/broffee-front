@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 export interface PaginationProps {
   currentPage: number;
@@ -62,13 +63,13 @@ export function Pagination({
       aria-label="Pagination"
     >
       <Button
-        variant="outline"
+        variant="ghost"
         size="sm"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Page précédente"
       >
-        Précédent
+        <ChevronLeft className="h-20" />
       </Button>
 
       <div className="flex items-center gap-1">
@@ -87,7 +88,7 @@ export function Pagination({
           return (
             <Button
               key={page}
-              variant={currentPage === page ? 'primary' : 'outline'}
+              variant={currentPage === page ? 'primary' : 'ghost'}
               size="sm"
               onClick={() => onPageChange(page)}
               className={cn(
@@ -104,13 +105,13 @@ export function Pagination({
       </div>
 
       <Button
-        variant="outline"
+        variant="ghost"
         size="sm"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Page suivante"
       >
-        Suivant
+        <ChevronRight className="h-20" />
       </Button>
     </nav>
   );
