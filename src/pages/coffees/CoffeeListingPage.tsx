@@ -59,6 +59,7 @@ export default function CoffeeListingPage() {
       getCoffeesByUser(user.id, {
         search,
         page: 1,
+        limit: 9,
         ...(themes.length > 0 && { themes: themes.join(',') }),
       });
     }
@@ -82,7 +83,7 @@ export default function CoffeeListingPage() {
             />
           </div>
           <div className="relative mb-8">
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] [webkit-mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] lg:[mask-image:none] lg:[webkit-mask-image:none]">
+            <div className="hide-scrollbar overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] [webkit-mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] lg:[mask-image:none] lg:[webkit-mask-image:none]">
               <div className="flex gap-3">
                 <Badge
                   active={selectedThemes.length === 0}
