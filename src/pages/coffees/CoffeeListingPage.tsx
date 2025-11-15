@@ -3,7 +3,9 @@ import { useCoffees } from '@/hooks/useCoffees';
 import { CoffeeCard } from '@/components/coffees/CoffeeCard';
 import { SearchBar } from '@/components/ui/searchbar';
 import { Badge } from '@/components/ui/badge';
-import { useEffect, useState } from 'react';
+import { Pagination } from '@/components/ui/pagination';
+import { useEffect, useState, useCallback } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import type { Coffee } from '@/types/api/coffee.types';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -24,15 +26,31 @@ export default function CoffeeListingPage() {
     getCoffeesByUser,
     isLoading,
     error,
+    total,
+    limit,
   } = useCoffees();
   const { user } = useAuthStore();
+  const { page: pageParam } = useParams<{ page?: string }>();
+  const navigate = useNavigate();
   const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
   const [search, setSearch] = useState<string>('');
   const [themes, setThemes] = useState<string[]>([]);
-  const [page, setPage] = useState<number>(1);
+
+  const parsePageParam = (): number => {
+    if (!pageParam) return 1;
+    const parsed = parseInt(pageParam, 10);
+    if (isNaN(parsed) || parsed < 1) return 1;
+    return parsed;
+  };
+
+  const currentPage = parsePageParam();
+  const totalPages = limit > 0 ? Math.ceil(total / limit) : 1;
 
   const handleSearch = (value: string) => {
     setSearch(value);
+    if (search && currentPage !== 1) {
+      navigate('/cafes');
+    }
   };
 
   const handleBadgeClick = (themeSlug: string | null) => {
@@ -52,18 +70,39 @@ export default function CoffeeListingPage() {
         }
       });
     }
+    if (currentPage !== 1) {
+      navigate('/cafes');
+    }
   };
 
+  const handlePageChange = useCallback(
+    (newPage: number) => {
+      if (newPage === 1) {
+        navigate('/cafes');
+      } else {
+        navigate(`/cafes/${newPage}`);
+      }
+    },
+    [navigate]
+  );
+
   useEffect(() => {
-    if (user) {
-      getCoffeesByUser(user.id, {
-        search,
-        page: 1,
-        limit: 9,
-        ...(themes.length > 0 && { themes: themes.join(',') }),
-      });
+    // If the current page is greater than the total pages, redirect to the last page
+    if (totalPages > 0 && currentPage > totalPages && currentPage > 1) {
+      const validPage = Math.min(currentPage, totalPages);
+      handlePageChange(validPage);
+      return;
     }
-  }, [getCoffeesByUser, user, search, themes]);
+
+    if (!user) return;
+
+    getCoffeesByUser(user.id, {
+      search,
+      page: currentPage,
+      limit: 9,
+      ...(themes.length > 0 && { themes: themes.join(',') }),
+    });
+  }, [user, search, themes, currentPage, totalPages, handlePageChange]);
 
   return (
     <Layout>
@@ -117,6 +156,15 @@ export default function CoffeeListingPage() {
           ) : (
             <div className="mt-60 flex items-center justify-center">
               <p className="text-lg text-gray-500">Aucun café trouvé</p>
+            </div>
+          )}
+          {!isLoading && coffees.length > 0 && totalPages > 1 && (
+            <div className="mt-16">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </div>
           )}
         </div>

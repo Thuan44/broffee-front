@@ -33,7 +33,7 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
 
   return (
     <Link
-      to={`/cafes/${coffee.id}`}
+      to={`/cafe/${coffee.id}`}
       className="border-primary/25 flex flex-col overflow-hidden rounded-lg border-1 bg-white/25 shadow-sm"
     >
       <div className="relative h-[200px] w-full overflow-hidden lg:h-[250px]">

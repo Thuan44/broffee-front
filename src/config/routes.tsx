@@ -77,15 +77,10 @@ export const routes: RouteConfig[] = [
     description: "Formulaire d'ajout d'un nouveau café",
   },
   {
-    path: '/cafes',
+    path: '/cafes/:page?',
     component: CoffeeListingPage,
     props: {
-      // Query params supportés:
-      // - search?: string (recherche textuelle)
-      // - minRating?: number (note minimale)
-      // - location?: string (coordonnées lat,lng)
-      // - page?: number (pagination)
-      // - limit?: number (nombre d'éléments par page)
+      page: 1,
     },
     isProtected: true,
     layout: 'default',
@@ -93,7 +88,7 @@ export const routes: RouteConfig[] = [
     description: 'Liste de tous les cafés avec filtres et recherche',
   },
   {
-    path: '/cafes/:id',
+    path: '/cafe/:id',
     component: CoffeeDetailPage,
     props: {
       // Route params:

@@ -1,8 +1,15 @@
 import { useCoffeeStore } from '@/stores/coffeesStore';
 
 export function useCoffees() {
-  const { coffeesByUser, getCoffeesByUser, isLoading, error, clearError } =
-    useCoffeeStore();
+  const {
+    coffeesByUser,
+    getCoffeesByUser,
+    isLoading,
+    error,
+    clearError,
+    total,
+    limit,
+  } = useCoffeeStore();
 
   return {
     coffeesByUser,
@@ -10,5 +17,7 @@ export function useCoffees() {
     isLoading,
     error,
     clearError,
+    total,
+    limit,
   };
 }
