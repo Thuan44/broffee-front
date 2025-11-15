@@ -11,7 +11,12 @@ interface CoffeesState {
   limit: number;
   getCoffeesByUser: (
     userId: string,
-    options?: { page?: number; limit?: number; search?: string }
+    options?: {
+      page?: number;
+      limit?: number;
+      search?: string;
+      themes?: string;
+    }
   ) => Promise<CoffeesResponse | null>;
   getAllCoffees: (options?: {
     page?: number;
@@ -45,7 +50,12 @@ export const useCoffeeStore = create<CoffeesState>()(
 
       getCoffeesByUser: async (
         userId: string,
-        options?: { page?: number; limit?: number; search?: string }
+        options?: {
+          page?: number;
+          limit?: number;
+          search?: string;
+          themes?: string;
+        }
       ) => {
         set({ isLoading: true, error: null });
         try {

@@ -15,7 +15,7 @@ const Badge = React.forwardRef<HTMLButtonElement, BadgeProps>(
         className={cn(
           'inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-medium whitespace-nowrap transition-colors',
           'focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-          'cursor-pointer disabled:pointer-events-none disabled:opacity-50',
+          'cursor-pointer border border-gray-200 disabled:pointer-events-none disabled:opacity-50',
           active
             ? 'bg-primary hover:bg-primary/90 text-white'
             : 'bg-gray-100 text-gray-700 hover:bg-gray-200',

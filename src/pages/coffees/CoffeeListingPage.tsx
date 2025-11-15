@@ -8,14 +8,14 @@ import type { Coffee } from '@/types/api/coffee.types';
 import { useAuthStore } from '@/stores/authStore';
 
 const THEMES = [
-  'Religion',
-  'Science',
-  'IA',
-  'Dev Web',
-  'Politique',
-  'Géopolitique',
-  'Technologie',
-  'Société',
+  { slug: 'religion', name: 'Religion' },
+  { slug: 'science', name: 'Science' },
+  { slug: 'ia', name: 'IA' },
+  { slug: 'devweb', name: 'Dev Web' },
+  { slug: 'politique', name: 'Politique' },
+  { slug: 'geopolitique', name: 'Géopolitique' },
+  { slug: 'technologie', name: 'Technologie' },
+  { slug: 'societe', name: 'Société' },
 ] as const;
 
 export default function CoffeeListingPage() {
@@ -26,24 +26,43 @@ export default function CoffeeListingPage() {
     error,
   } = useCoffees();
   const { user } = useAuthStore();
-  const [activeBadge, setActiveBadge] = useState<string | null>(null);
+  const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
   const [search, setSearch] = useState<string>('');
+  const [themes, setThemes] = useState<string[]>([]);
   const [page, setPage] = useState<number>(1);
 
   const handleSearch = (value: string) => {
     setSearch(value);
   };
 
-  const handleBadgeClick = (badge: string) => {
-    setActiveBadge(activeBadge === badge ? null : badge);
-    console.log(badge);
+  const handleBadgeClick = (themeSlug: string | null) => {
+    if (themeSlug === null) {
+      setSelectedThemes([]);
+      setThemes([]);
+    } else {
+      setSelectedThemes((prev) => {
+        if (prev.includes(themeSlug)) {
+          const newSelected = prev.filter((slug) => slug !== themeSlug);
+          setThemes(newSelected);
+          return newSelected;
+        } else {
+          const newSelected = [...prev, themeSlug];
+          setThemes(newSelected);
+          return newSelected;
+        }
+      });
+    }
   };
 
   useEffect(() => {
     if (user) {
-      getCoffeesByUser(user.id, { search, page: 1 });
+      getCoffeesByUser(user.id, {
+        search,
+        page: 1,
+        ...(themes.length > 0 && { themes: themes.join(',') }),
+      });
     }
-  }, [getCoffeesByUser, user, search]);
+  }, [getCoffeesByUser, user, search, themes]);
 
   return (
     <Layout>
@@ -65,13 +84,20 @@ export default function CoffeeListingPage() {
           <div className="relative mb-8">
             <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] [webkit-mask-image:linear-gradient(to_right,black_calc(100%-64px),transparent)] lg:[mask-image:none] lg:[webkit-mask-image:none]">
               <div className="flex gap-3">
+                <Badge
+                  active={selectedThemes.length === 0}
+                  onClick={() => handleBadgeClick(null)}
+                >
+                  Tous
+                </Badge>
                 {THEMES.map((theme) => (
                   <Badge
-                    key={theme}
-                    active={activeBadge === theme}
-                    onClick={() => handleBadgeClick(theme)}
+                    key={theme.slug}
+                    active={selectedThemes.includes(theme.slug)}
+                    onClick={() => handleBadgeClick(theme.slug)}
+                    className="min-w-[50px] flex-shrink-0"
                   >
-                    {theme}
+                    {theme.name}
                   </Badge>
                 ))}
               </div>
