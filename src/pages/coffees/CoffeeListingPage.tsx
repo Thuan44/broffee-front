@@ -1,9 +1,14 @@
 import { Layout } from '@/components/layout/Layout';
 import { useCoffees } from '@/hooks/useCoffees';
 import { CoffeeCard } from '@/components/coffees/CoffeeCard';
+import { SearchBar } from '@/components/ui/searchbar';
 
 export default function CoffeeListingPage() {
   const { coffees, isLoading, error } = useCoffees();
+
+  const handleSearch = (value: string) => {
+    console.log(value);
+  };
 
   return (
     <Layout>
@@ -14,6 +19,12 @@ export default function CoffeeListingPage() {
             <p className="text-center text-sm text-gray-500">
               Voici la liste de tous les cafés que vous avez pris
             </p>
+          </div>
+          <div className="mb-8">
+            <SearchBar
+              onSearch={handleSearch}
+              placeholder="Rechercher un café..."
+            />
           </div>
           {isLoading ? (
             <div className="mt-60 flex items-center justify-center">
