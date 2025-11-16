@@ -9,6 +9,7 @@ interface CoffeesState {
   total: number;
   page: number;
   limit: number;
+  themes: { id: string; slug: string; name: string }[];
   getCoffeesByUser: (
     userId: string,
     options?: {
@@ -36,6 +37,7 @@ const loadInitialState = () => {
     total: 0,
     page: 1,
     limit: 9,
+    themes: [],
   };
 };
 
@@ -65,6 +67,7 @@ export const useCoffeeStore = create<CoffeesState>()(
             total: response.total,
             page: response.page,
             limit: response.limit,
+            themes: response.available_themes,
             isLoading: false,
             error: null,
           });

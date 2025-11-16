@@ -9,6 +9,7 @@ export function useCoffees() {
     clearError,
     total,
     limit,
+    themes,
   } = useCoffeeStore();
 
   return {
@@ -19,5 +20,6 @@ export function useCoffees() {
     clearError,
     total,
     limit,
+    themes,
   };
 }
