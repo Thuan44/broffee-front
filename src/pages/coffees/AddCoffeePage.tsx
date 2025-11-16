@@ -6,10 +6,18 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Select } from '@/components/ui/select';
 import {
   coffeeGeneralInfoSchema,
   type CoffeeGeneralInfoFormData,
 } from '@/utils/validators';
+
+const FRIENDS = [
+  {
+    id: '9c0f0c34-73b7-4b9a-9655-99c6df99e73d',
+    username: 'samy',
+  },
+];
 
 export default function AddCoffeePage() {
   const {
@@ -38,8 +46,8 @@ export default function AddCoffeePage() {
   const onNext = async () => {
     const isValid = await trigger();
     if (isValid) {
-      const values = getValues();
-      await onSubmit(values);
+      // const values = getValues();
+      // await onSubmit(values);
       console.log('Go to next step');
     }
   };
@@ -66,7 +74,7 @@ export default function AddCoffeePage() {
               <h2 className="text-xl font-semibold">Informations générales</h2>
             </div>
 
-            <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
+            <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
               <div>
                 <Label htmlFor="title">Titre</Label>
                 <Input
@@ -79,6 +87,29 @@ export default function AddCoffeePage() {
                 {errors.title && (
                   <p className="mt-1 text-sm text-red-600">
                     {errors.title.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="friend_id">Ami</Label>
+                <Select
+                  id="friend_id"
+                  {...register('friend_id')}
+                  className={errors.friend_id ? 'border-red-500' : ''}
+                >
+                  <option value="" className="text-gray-500">
+                    Sélectionnez un ami
+                  </option>
+                  {FRIENDS.map((friend) => (
+                    <option key={friend.id} value={friend.id}>
+                      {friend.username}
+                    </option>
+                  ))}
+                </Select>
+                {errors.friend_id && (
+                  <p className="mt-1 text-sm text-red-600">
+                    {errors.friend_id.message}
                   </p>
                 )}
               </div>

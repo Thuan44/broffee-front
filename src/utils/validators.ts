@@ -29,6 +29,7 @@ export const coffeeGeneralInfoSchema = z.object({
     .string()
     .min(1, 'Le résumé est requis')
     .max(200, 'Le résumé doit contenir au plus 200 caractères'),
+  friend_id: z.string().min(1, "L'ami est requis"),
 });
 
 export type LoginFormData = z.infer<typeof loginSchema>;
