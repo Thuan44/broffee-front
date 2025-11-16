@@ -9,17 +9,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import type { Coffee } from '@/types/api/coffee.types';
 import { useAuthStore } from '@/stores/authStore';
 
-const THEMES = [
-  { slug: 'religion', name: 'Religion' },
-  { slug: 'science', name: 'Science' },
-  { slug: 'ia', name: 'IA' },
-  { slug: 'devweb', name: 'Dev Web' },
-  { slug: 'politique', name: 'Politique' },
-  { slug: 'geopolitique', name: 'Géopolitique' },
-  { slug: 'technologie', name: 'Technologie' },
-  { slug: 'societe', name: 'Société' },
-] as const;
-
 export default function CoffeeListingPage() {
   const {
     coffeesByUser: coffees,
@@ -28,6 +17,7 @@ export default function CoffeeListingPage() {
     error,
     total,
     limit,
+    themes: THEMES,
   } = useCoffees();
   const { user } = useAuthStore();
   const { page: pageParam } = useParams<{ page?: string }>();

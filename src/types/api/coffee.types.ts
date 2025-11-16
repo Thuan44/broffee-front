@@ -22,4 +22,5 @@ export type CoffeesResponse = {
   total: number;
   page: number;
   limit: number;
+  available_themes: { id: string; slug: string; name: string }[];
 };
