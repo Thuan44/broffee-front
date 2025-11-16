@@ -1,19 +1,36 @@
 import { z } from 'zod';
 
 export const loginSchema = z.object({
-  username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères'),
+  username: z
+    .string()
+    .min(3, "Le nom d'utilisateur doit contenir au moins 3 caractères"),
   password: z
     .string()
     .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
 });
 
 export const registerSchema = z.object({
-  username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères'),
+  username: z
+    .string()
+    .min(3, "Le nom d'utilisateur doit contenir au moins 3 caractères"),
   password: z
     .string()
     .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
   name: z.string().min(2, 'Le nom doit contenir au moins 2 caractères'),
 });
 
+export const coffeeGeneralInfoSchema = z.object({
+  title: z.string().min(1, 'Le titre est requis'),
+  location: z.string().min(1, 'Le lieu est requis'),
+  date: z.string().min(1, 'La date est requise'),
+  start_time: z.string().min(1, "L'heure de début est requise"),
+  end_time: z.string().min(1, "L'heure de fin est requise"),
+  summary: z
+    .string()
+    .min(1, 'Le résumé est requis')
+    .max(200, 'Le résumé doit contenir au plus 200 caractères'),
+});
+
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type RegisterFormData = z.infer<typeof registerSchema>;
+export type CoffeeGeneralInfoFormData = z.infer<typeof coffeeGeneralInfoSchema>;

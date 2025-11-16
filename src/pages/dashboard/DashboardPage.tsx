@@ -82,7 +82,7 @@ export default function DashboardPage() {
           <div className="mb-8 flex justify-center">
             <CustomLink
               to="/ajouter-cafe"
-              variant="primary"
+              variant="secondary"
               size="lg"
               className="flex gap-8 rounded-md p-8 text-sm"
             >
