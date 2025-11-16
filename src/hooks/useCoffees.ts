@@ -7,12 +7,14 @@ export function useCoffees() {
     addCoffee,
     getCoffeeById,
     loadThemes,
+    loadConnectedUsers,
     isLoading,
     error,
     clearError,
     total,
     limit,
     themes,
+    connectedUsers,
   } = useCoffeeStore();
 
   return {
@@ -21,11 +23,13 @@ export function useCoffees() {
     addCoffee,
     getCoffeeById,
     loadThemes,
+    loadConnectedUsers,
     isLoading,
     error,
     clearError,
     total,
     limit,
     themes,
+    connectedUsers,
   };
 }

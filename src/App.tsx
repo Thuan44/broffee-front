@@ -7,11 +7,13 @@ import { useAuthStore } from './stores/authStore';
 
 function App() {
   const { user } = useAuthStore();
-  const { loadThemes, themes } = useCoffees();
+  const { loadThemes, themes, loadConnectedUsers, connectedUsers } =
+    useCoffees();
 
   useEffect(() => {
     if (user?.id && themes.length === 0) {
       loadThemes(user.id);
+      loadConnectedUsers(user.id);
     }
   }, [loadThemes, user?.id, themes.length]);
 

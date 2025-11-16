@@ -28,15 +28,8 @@ import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
 import { useState } from 'react';
 
-const FRIENDS = [
-  {
-    id: '9c0f0c34-73b7-4b9a-9655-99c6df99e73d',
-    username: 'samy',
-  },
-];
-
 export default function AddCoffeePage() {
-  const { themes } = useCoffees();
+  const { themes, connectedUsers } = useCoffees();
   const {
     register,
     handleSubmit,
@@ -168,7 +161,7 @@ export default function AddCoffeePage() {
                       <option value="" className="text-gray-500">
                         Sélectionnez un ami
                       </option>
-                      {FRIENDS.map((friend) => (
+                      {connectedUsers.map((friend) => (
                         <option key={friend.id} value={friend.id}>
                           {friend.username}
                         </option>

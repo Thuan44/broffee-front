@@ -1,3 +1,4 @@
+import { User } from '@/types/api/user.types';
 import { apiClient } from './client';
 import type {
   AddCoffeRequest,
@@ -40,7 +41,11 @@ export const coffeeService = {
     return apiClient.post<Coffee>('/coffees', data);
   },
 
-  async getThemes(userId: string): Promise<Theme[]> {
+  async indexThemes(userId: string): Promise<Theme[]> {
     return apiClient.get<Theme[]>(`/coffees/themes/${userId}`);
+  },
+
+  async indexConnectedUsers(userId: string): Promise<User[]> {
+    return apiClient.get<User[]>(`/users/connected/${userId}`);
   },
 };

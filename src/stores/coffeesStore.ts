@@ -7,6 +7,7 @@ import type {
   CoffeesResponse,
   Theme,
 } from '@/types/api/coffee.types';
+import { User } from '@/types/api/user.types';
 
 interface CoffeesState {
   coffees: Coffee[];
@@ -15,6 +16,7 @@ interface CoffeesState {
   page: number;
   limit: number;
   themes: { id: string; slug: string; name: string }[];
+  connectedUsers: User[];
   getCoffeesByUser: (
     userId: string,
     options?: {
@@ -34,6 +36,7 @@ interface CoffeesState {
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
+  loadConnectedUsers: (userId: string) => Promise<User[] | null>;
   clearError: () => void;
 }
 
@@ -149,12 +152,25 @@ export const useCoffeeStore = create<CoffeesState>()(
       loadThemes: async (userId: string) => {
         set({ isLoading: true, error: null });
         try {
-          const themes = await coffeeService.getThemes(userId);
+          const themes = await coffeeService.indexThemes(userId);
           set({ themes, isLoading: false, error: null });
         } catch (error) {
           set({
             isLoading: false,
             error: 'Erreur lors du chargement des thèmes',
+          });
+        }
+      },
+
+      loadConnectedUsers: async (userId: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          const users = await coffeeService.indexConnectedUsers(userId);
+          set({ connectedUsers: users, isLoading: false, error: null });
+        } catch (error) {
+          set({
+            isLoading: false,
+            error: 'Erreur lors du chargement des utilisateurs connectés',
           });
         }
       },
