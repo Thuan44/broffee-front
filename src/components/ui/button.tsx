@@ -5,12 +5,17 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'link';
   size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', ...props }, ref) => {
+  (
+    { className, variant = 'primary', size = 'md', type = 'button', ...props },
+    ref
+  ) => {
     return (
       <button
+        type={type}
         className={cn(
           'inline-flex items-center justify-center rounded-md font-medium transition-colors',
           'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',

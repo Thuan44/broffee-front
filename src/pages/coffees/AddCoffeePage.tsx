@@ -33,8 +33,8 @@ const FRIENDS = [
 ];
 
 const THEMES = [
-  { name: 'Religion', slug: 'religion' },
-  { name: 'Politique', slug: 'politique' },
+  { id: 1, name: 'Religion', slug: 'religion' },
+  { id: 8, name: 'Politique', slug: 'politique' },
 ];
 
 export default function AddCoffeePage() {
@@ -51,65 +51,58 @@ export default function AddCoffeePage() {
   const { user } = useAuthStore();
   const [step, setStep] = useState(1);
   const [completeNote, setCompleteNote] = useState('');
-  const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
+  const [selectedThemes, setSelectedThemes] = useState<number[]>([]);
   const [rating, setRating] = useState(0);
 
-  const onSubmit = async (data: CoffeeGeneralInfoFormData) => {
+  const submitCoffee = async (includeStep2Data: boolean) => {
     if (!user) return;
 
+    const values = getValues();
     const params: AddCoffeRequest = {
-      title: data.title,
-      location: data.location,
-      date: data.date,
-      start_time: data.start_time,
-      end_time: data.end_time,
-      summary: data.summary,
-      user_one_id: data.friend_id,
+      title: values.title,
+      location: values.location,
+      date: values.date,
+      start_time: values.start_time,
+      end_time: values.end_time,
+      summary: values.summary,
+      user_one_id: values.friend_id,
       user_two_id: user.id,
     };
 
-    await addCoffee(params);
+    if (includeStep2Data) {
+      params.complete_note = completeNote || undefined;
+      params.rating = rating > 0 ? rating : undefined;
+      params.theme_ids = selectedThemes.length > 0 ? selectedThemes : undefined;
+    }
+
+    const coffee = await addCoffee(params);
   };
 
-  const onSave = async () => {
+  const onSubmit = async () => {
     const isValid = await trigger();
     if (isValid) {
-      const values = getValues();
-      await onSubmit(values);
+      await submitCoffee(step === 1 ? false : true);
+      if (step === 2) {
+        setStep(step + 1);
+      }
     }
   };
 
   const onNext = async () => {
     const isValid = await trigger();
     if (isValid) {
-      setStep(2);
+      setStep(step + 1);
     }
   };
 
-  const handleThemeToggle = (slug: string) => {
+  const handleThemeToggle = (id: number) => {
     setSelectedThemes((prev) =>
-      prev.includes(slug) ? prev.filter((t) => t !== slug) : [...prev, slug]
+      prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id]
     );
   };
 
   const handleStarClick = (index: number) => {
     setRating(index + 1);
-  };
-
-  const onCreateCoffee = async () => {
-    if (step === 1) {
-      const isValid = await trigger();
-      if (isValid) {
-        const values = getValues();
-        await onSubmit(values);
-      }
-    } else {
-      const isValid = await trigger();
-      if (isValid) {
-        const values = getValues();
-        await onSubmit(values);
-      }
-    }
   };
 
   return (
@@ -262,10 +255,9 @@ export default function AddCoffeePage() {
 
                   <div className="flex gap-4 self-end">
                     <Button
-                      type="button"
+                      type="submit"
                       variant="primary"
                       size="lg"
-                      onClick={onSave}
                       className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
                     >
                       <Save className="size-5" /> Enregistrer
@@ -323,14 +315,16 @@ export default function AddCoffeePage() {
                       </Button>
                     </div>
                     <div className="flex flex-wrap gap-16">
-                      {THEMES.map((theme) => (
-                        <Checkbox
-                          key={theme.slug}
-                          label={theme.name}
-                          checked={selectedThemes.includes(theme.slug)}
-                          onChange={() => handleThemeToggle(theme.slug)}
-                        />
-                      ))}
+                      {THEMES.map(
+                        (theme: { id: number; name: string; slug: string }) => (
+                          <Checkbox
+                            key={theme.id}
+                            label={theme.name}
+                            checked={selectedThemes.includes(theme.id)}
+                            onChange={() => handleThemeToggle(theme.id)}
+                          />
+                        )
+                      )}
                     </div>
                   </div>
 
@@ -380,10 +374,9 @@ export default function AddCoffeePage() {
                       <ArrowLeft className="size-5" /> Retour
                     </Button>
                     <Button
-                      type="button"
+                      type="submit"
                       variant="secondary"
                       size="lg"
-                      onClick={onCreateCoffee}
                       className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
                     >
                       <Check className="size-5" /> Créer le café

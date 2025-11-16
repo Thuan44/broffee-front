@@ -34,4 +34,7 @@ export interface AddCoffeRequest {
   summary: string;
   user_one_id: string;
   user_two_id: string;
+  complete_note?: string;
+  rating?: number;
+  theme_ids?: number[];
 }

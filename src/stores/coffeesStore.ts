@@ -30,6 +30,7 @@ interface CoffeesState {
   }) => Promise<CoffeesResponse | null>;
   isLoading: boolean;
   error: string | null;
+  addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
   clearError: () => void;
 }
 
@@ -110,13 +111,19 @@ export const useCoffeeStore = create<CoffeesState>()(
         }
       },
 
-      addCoffee: async (data: AddCoffeRequest) => {
+      addCoffee: async (data: AddCoffeRequest): Promise<Coffee | null> => {
         set({ isLoading: true, error: null });
         try {
-          await coffeeService.create(data);
+          const coffee = await coffeeService.create(data);
           set({ isLoading: false, error: null });
+          return coffee;
         } catch (error) {
-          set({ isLoading: false, error: error as string });
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors de la création du café';
+          set({ isLoading: false, error: message });
+          return null;
         }
       },
 
