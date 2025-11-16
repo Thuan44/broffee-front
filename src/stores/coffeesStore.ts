@@ -29,6 +29,7 @@ interface CoffeesState {
     limit?: number;
     search?: string;
   }) => Promise<CoffeesResponse | null>;
+  getCoffeeById: (id: string) => Promise<Coffee | null>;
   isLoading: boolean;
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
@@ -110,6 +111,22 @@ export const useCoffeeStore = create<CoffeesState>()(
             error: message,
           });
           throw error;
+        }
+      },
+
+      getCoffeeById: async (id: string): Promise<Coffee | null> => {
+        set({ isLoading: true, error: null });
+        try {
+          const coffee = await coffeeService.indexById(id);
+          set({ isLoading: false, error: null });
+          return coffee;
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors du chargement du café';
+          set({ isLoading: false, error: message });
+          return null;
         }
       },
 

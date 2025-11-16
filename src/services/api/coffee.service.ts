@@ -32,6 +32,10 @@ export const coffeeService = {
     );
   },
 
+  indexById(id: string): Promise<Coffee> {
+    return apiClient.get<Coffee>(`/coffees/${id}`);
+  },
+
   async create(data: AddCoffeRequest): Promise<Coffee> {
     return apiClient.post<Coffee>('/coffees', data);
   },

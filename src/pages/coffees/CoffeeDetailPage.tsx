@@ -3,6 +3,9 @@ import { useParams } from 'react-router-dom';
 import { useCoffees } from '@/hooks/useCoffees';
 import { Star, MapPin, Calendar, Clock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useState } from 'react';
+import { useEffect } from 'react';
+import { Coffee } from '@/types/api/coffee.types';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -20,9 +23,19 @@ function formatTime(timeString: string): string {
 
 export default function CoffeeDetailPage() {
   const { id } = useParams();
-  const { coffeesByUser: coffees, isLoading } = useCoffees();
+  const [coffee, setCoffee] = useState<Coffee | null>(null);
+  const { getCoffeeById, isLoading } = useCoffees();
 
-  const coffee = coffees.find((c) => c.id === id);
+  useEffect(() => {
+    if (!id) return;
+
+    const fetchCoffee = async () => {
+      const coffee = await getCoffeeById(id);
+      setCoffee(coffee);
+    };
+
+    fetchCoffee();
+  }, [getCoffeeById, id]);
 
   if (isLoading) {
     return (
