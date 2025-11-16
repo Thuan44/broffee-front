@@ -1,12 +1,21 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Save, ArrowRight } from 'lucide-react';
+import {
+  Save,
+  ArrowRight,
+  Check,
+  Plus,
+  Image as ImageIcon,
+  Star,
+  ArrowLeft,
+} from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   coffeeGeneralInfoSchema,
   type CoffeeGeneralInfoFormData,
@@ -23,6 +32,11 @@ const FRIENDS = [
   },
 ];
 
+const THEMES = [
+  { name: 'Religion', slug: 'religion' },
+  { name: 'Politique', slug: 'politique' },
+];
+
 export default function AddCoffeePage() {
   const {
     register,
@@ -36,6 +50,9 @@ export default function AddCoffeePage() {
   const { addCoffee } = useCoffees();
   const { user } = useAuthStore();
   const [step, setStep] = useState(1);
+  const [completeNote, setCompleteNote] = useState('');
+  const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
+  const [rating, setRating] = useState(0);
 
   const onSubmit = async (data: CoffeeGeneralInfoFormData) => {
     if (!user) return;
@@ -65,7 +82,33 @@ export default function AddCoffeePage() {
   const onNext = async () => {
     const isValid = await trigger();
     if (isValid) {
-      console.log('Go to next step');
+      setStep(2);
+    }
+  };
+
+  const handleThemeToggle = (slug: string) => {
+    setSelectedThemes((prev) =>
+      prev.includes(slug) ? prev.filter((t) => t !== slug) : [...prev, slug]
+    );
+  };
+
+  const handleStarClick = (index: number) => {
+    setRating(index + 1);
+  };
+
+  const onCreateCoffee = async () => {
+    if (step === 1) {
+      const isValid = await trigger();
+      if (isValid) {
+        const values = getValues();
+        await onSubmit(values);
+      }
+    } else {
+      const isValid = await trigger();
+      if (isValid) {
+        const values = getValues();
+        await onSubmit(values);
+      }
     }
   };
 
@@ -84,157 +127,271 @@ export default function AddCoffeePage() {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-8"
           >
-            <div className="flex items-center justify-center gap-4">
-              <div className="flex size-32 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">
-                1
-              </div>
-              <h2 className="text-xl font-semibold">Informations générales</h2>
-            </div>
-
-            <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
-              <div>
-                <Label htmlFor="title">Titre</Label>
-                <Input
-                  id="title"
-                  type="text"
-                  placeholder="Donnez un titre à votre café"
-                  {...register('title')}
-                  className={errors.title ? 'border-red-500' : ''}
-                />
-                {errors.title && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.title.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <Label htmlFor="friend_id">Ami</Label>
-                <Select
-                  id="friend_id"
-                  {...register('friend_id')}
-                  className={errors.friend_id ? 'border-red-500' : ''}
-                >
-                  <option value="" className="text-gray-500">
-                    Sélectionnez un ami
-                  </option>
-                  {FRIENDS.map((friend) => (
-                    <option key={friend.id} value={friend.id}>
-                      {friend.username}
-                    </option>
-                  ))}
-                </Select>
-                {errors.friend_id && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.friend_id.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <Label htmlFor="location">Lieu</Label>
-                <Input
-                  id="location"
-                  type="text"
-                  placeholder="Où a eu lieu le café ?"
-                  {...register('location')}
-                  className={errors.location ? 'border-red-500' : ''}
-                />
-                {errors.location && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.location.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <Label htmlFor="date">Date</Label>
-                <Input
-                  id="date"
-                  type="date"
-                  placeholder="Quand a eu lieu le café ?"
-                  {...register('date')}
-                  className={errors.date ? 'border-red-500' : ''}
-                />
-                {errors.date && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.date.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="start_time">Heure début</Label>
-                  <Input
-                    id="start_time"
-                    type="time"
-                    placeholder="À quelle heure a eu lieu le café ?"
-                    {...register('start_time')}
-                    className={errors.start_time ? 'border-red-500' : ''}
-                  />
-                  {errors.start_time && (
-                    <p className="mt-1 text-sm text-red-600">
-                      {errors.start_time.message}
-                    </p>
-                  )}
+            {step === 1 && (
+              <>
+                <div className="flex items-center justify-center gap-4">
+                  <div className="flex size-32 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">
+                    1
+                  </div>
+                  <h2 className="text-xl font-semibold">
+                    Informations générales
+                  </h2>
                 </div>
 
-                <div>
-                  <Label htmlFor="end_time">Heure fin</Label>
-                  <Input
-                    id="end_time"
-                    type="time"
-                    placeholder="À quelle heure a terminé le café ?"
-                    {...register('end_time')}
-                    className={errors.end_time ? 'border-red-500' : ''}
-                  />
-                  {errors.end_time && (
-                    <p className="mt-1 text-sm text-red-600">
-                      {errors.end_time.message}
-                    </p>
-                  )}
+                <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
+                  <div>
+                    <Label htmlFor="title">Titre</Label>
+                    <Input
+                      id="title"
+                      type="text"
+                      placeholder="Donnez un titre à votre café"
+                      {...register('title')}
+                      className={errors.title ? 'border-red-500' : ''}
+                    />
+                    {errors.title && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {errors.title.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="friend_id">Ami</Label>
+                    <Select
+                      id="friend_id"
+                      {...register('friend_id')}
+                      className={errors.friend_id ? 'border-red-500' : ''}
+                    >
+                      <option value="" className="text-gray-500">
+                        Sélectionnez un ami
+                      </option>
+                      {FRIENDS.map((friend) => (
+                        <option key={friend.id} value={friend.id}>
+                          {friend.username}
+                        </option>
+                      ))}
+                    </Select>
+                    {errors.friend_id && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {errors.friend_id.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="location">Lieu</Label>
+                    <Input
+                      id="location"
+                      type="text"
+                      placeholder="Où a eu lieu le café ?"
+                      {...register('location')}
+                      className={errors.location ? 'border-red-500' : ''}
+                    />
+                    {errors.location && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {errors.location.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="date">Date</Label>
+                    <Input
+                      id="date"
+                      type="date"
+                      placeholder="Quand a eu lieu le café ?"
+                      {...register('date')}
+                      className={errors.date ? 'border-red-500' : ''}
+                    />
+                    {errors.date && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {errors.date.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="start_time">Heure début</Label>
+                      <Input
+                        id="start_time"
+                        type="time"
+                        placeholder="À quelle heure a eu lieu le café ?"
+                        {...register('start_time')}
+                        className={errors.start_time ? 'border-red-500' : ''}
+                      />
+                      {errors.start_time && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.start_time.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <Label htmlFor="end_time">Heure fin</Label>
+                      <Input
+                        id="end_time"
+                        type="time"
+                        placeholder="À quelle heure a terminé le café ?"
+                        {...register('end_time')}
+                        className={errors.end_time ? 'border-red-500' : ''}
+                      />
+                      {errors.end_time && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.end_time.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="summary">Résumé</Label>
+                    <Textarea
+                      id="summary"
+                      placeholder="Résumez votre expérience en quelques mots"
+                      rows={4}
+                      {...register('summary')}
+                      className={errors.summary ? 'border-red-500' : ''}
+                    />
+                    {errors.summary && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {errors.summary.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex gap-4 self-end">
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="lg"
+                      onClick={onSave}
+                      className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                    >
+                      <Save className="size-5" /> Enregistrer
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="lg"
+                      onClick={onNext}
+                      className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                    >
+                      Détailler
+                      <ArrowRight className="size-5" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              </>
+            )}
 
-              <div>
-                <Label htmlFor="summary">Résumé</Label>
-                <Textarea
-                  id="summary"
-                  placeholder="Résumez votre expérience en quelques mots"
-                  rows={4}
-                  {...register('summary')}
-                  className={errors.summary ? 'border-red-500' : ''}
-                />
-                {errors.summary && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.summary.message}
-                  </p>
-                )}
-              </div>
+            {step === 2 && (
+              <>
+                <div className="flex items-center justify-center gap-4">
+                  <div className="flex size-32 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">
+                    2
+                  </div>
+                  <h2 className="text-xl font-semibold">
+                    Informations détaillées
+                  </h2>
+                </div>
 
-              <div className="flex gap-4 self-end">
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  onClick={onSave}
-                  className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
-                >
-                  <Save className="size-5" /> Enregistrer
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="lg"
-                  onClick={onNext}
-                  className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
-                >
-                  Détailler
-                  <ArrowRight className="size-5" />
-                </Button>
-              </div>
-            </div>
+                <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
+                  <div>
+                    <Label htmlFor="complete_note">Note complète</Label>
+                    <Textarea
+                      id="complete_note"
+                      placeholder="Rédigez votre note complète"
+                      rows={6}
+                      value={completeNote}
+                      onChange={(e) => setCompleteNote(e.target.value)}
+                      className="min-h-[120px]"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <Label>Sujets abordés</Label>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled
+                        className="flex items-center justify-center p-0"
+                      >
+                        <Plus className="size-5" />
+                      </Button>
+                    </div>
+                    <div className="flex flex-wrap gap-16">
+                      {THEMES.map((theme) => (
+                        <Checkbox
+                          key={theme.slug}
+                          label={theme.name}
+                          checked={selectedThemes.includes(theme.slug)}
+                          onChange={() => handleThemeToggle(theme.slug)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="lg"
+                      disabled
+                      className="flex w-full items-center justify-start gap-8"
+                    >
+                      <ImageIcon className="size-5" />
+                      Ajouter une image souvenir
+                    </Button>
+                  </div>
+
+                  <div>
+                    <Label className="mb-8 block">Note</Label>
+                    <div className="flex gap-4">
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <button
+                          key={index}
+                          type="button"
+                          onClick={() => handleStarClick(index)}
+                          className="focus:outline-none"
+                        >
+                          <Star
+                            className={`size-6 transition-colors ${
+                              index < rating
+                                ? 'fill-yellow-400 text-yellow-400'
+                                : 'fill-gray-300 text-gray-300'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4 self-end">
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="lg"
+                      onClick={() => setStep(step - 1)}
+                      className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                    >
+                      <ArrowLeft className="size-5" /> Retour
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="lg"
+                      onClick={onCreateCoffee}
+                      className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                    >
+                      <Check className="size-5" /> Créer le café
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
           </form>
         </div>
       </div>
