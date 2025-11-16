@@ -4,6 +4,7 @@ export function useCoffees() {
   const {
     coffeesByUser,
     getCoffeesByUser,
+    addCoffee,
     isLoading,
     error,
     clearError,
@@ -15,6 +16,7 @@ export function useCoffees() {
   return {
     coffeesByUser,
     getCoffeesByUser,
+    addCoffee,
     isLoading,
     error,
     clearError,

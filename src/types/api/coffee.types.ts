@@ -24,3 +24,14 @@ export type CoffeesResponse = {
   limit: number;
   available_themes: { id: string; slug: string; name: string }[];
 };
+
+export interface AddCoffeRequest {
+  title: string;
+  location: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  summary: string;
+  user_one_id: string;
+  user_two_id: string;
+}

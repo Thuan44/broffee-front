@@ -1,5 +1,9 @@
 import { apiClient } from './client';
-import type { CoffeesResponse } from '@/types/api/coffee.types';
+import type {
+  AddCoffeRequest,
+  Coffee,
+  CoffeesResponse,
+} from '@/types/api/coffee.types';
 
 export const coffeeService = {
   async index(): Promise<CoffeesResponse> {
@@ -25,5 +29,9 @@ export const coffeeService = {
     return apiClient.get<CoffeesResponse>(
       `/coffees/user/${userId}${queryString ? `?${queryString}` : ''}`
     );
+  },
+
+  async create(data: AddCoffeRequest): Promise<Coffee> {
+    return apiClient.post<Coffee>('/coffees', data);
   },
 };

@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { coffeeService } from '@/services/api/coffee.service';
-import type { Coffee, CoffeesResponse } from '@/types/api/coffee.types';
+import type {
+  AddCoffeRequest,
+  Coffee,
+  CoffeesResponse,
+} from '@/types/api/coffee.types';
 
 interface CoffeesState {
   coffees: Coffee[];
@@ -103,6 +107,16 @@ export const useCoffeeStore = create<CoffeesState>()(
             error: message,
           });
           throw error;
+        }
+      },
+
+      addCoffee: async (data: AddCoffeRequest) => {
+        set({ isLoading: true, error: null });
+        try {
+          await coffeeService.create(data);
+          set({ isLoading: false, error: null });
+        } catch (error) {
+          set({ isLoading: false, error: error as string });
         }
       },
 

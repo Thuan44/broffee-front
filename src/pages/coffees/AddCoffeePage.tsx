@@ -11,6 +11,10 @@ import {
   coffeeGeneralInfoSchema,
   type CoffeeGeneralInfoFormData,
 } from '@/utils/validators';
+import { AddCoffeRequest } from '@/types/api/coffee.types';
+import { useAuthStore } from '@/stores/authStore';
+import { useCoffees } from '@/hooks/useCoffees';
+import { useState } from 'react';
 
 const FRIENDS = [
   {
@@ -29,9 +33,25 @@ export default function AddCoffeePage() {
   } = useForm<CoffeeGeneralInfoFormData>({
     resolver: zodResolver(coffeeGeneralInfoSchema),
   });
+  const { addCoffee } = useCoffees();
+  const { user } = useAuthStore();
+  const [step, setStep] = useState(1);
 
   const onSubmit = async (data: CoffeeGeneralInfoFormData) => {
-    console.log('Form data:', data);
+    if (!user) return;
+
+    const params: AddCoffeRequest = {
+      title: data.title,
+      location: data.location,
+      date: data.date,
+      start_time: data.start_time,
+      end_time: data.end_time,
+      summary: data.summary,
+      user_one_id: data.friend_id,
+      user_two_id: user.id,
+    };
+
+    await addCoffee(params);
   };
 
   const onSave = async () => {
@@ -39,15 +59,12 @@ export default function AddCoffeePage() {
     if (isValid) {
       const values = getValues();
       await onSubmit(values);
-      console.log('Save coffee');
     }
   };
 
   const onNext = async () => {
     const isValid = await trigger();
     if (isValid) {
-      // const values = getValues();
-      // await onSubmit(values);
       console.log('Go to next step');
     }
   };
