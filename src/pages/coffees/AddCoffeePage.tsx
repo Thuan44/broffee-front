@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useNavigate } from 'react-router-dom';
 import {
   Save,
   ArrowRight,
@@ -8,6 +9,8 @@ import {
   Image as ImageIcon,
   Star,
   ArrowLeft,
+  Coffee,
+  Home,
 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
@@ -20,7 +23,7 @@ import {
   coffeeGeneralInfoSchema,
   type CoffeeGeneralInfoFormData,
 } from '@/utils/validators';
-import { AddCoffeRequest } from '@/types/api/coffee.types';
+import { AddCoffeRequest, Theme } from '@/types/api/coffee.types';
 import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
 import { useState } from 'react';
@@ -32,12 +35,8 @@ const FRIENDS = [
   },
 ];
 
-const THEMES = [
-  { id: 1, name: 'Religion', slug: 'religion' },
-  { id: 8, name: 'Politique', slug: 'politique' },
-];
-
 export default function AddCoffeePage() {
+  const { themes } = useCoffees();
   const {
     register,
     handleSubmit,
@@ -49,6 +48,7 @@ export default function AddCoffeePage() {
   });
   const { addCoffee } = useCoffees();
   const { user } = useAuthStore();
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [completeNote, setCompleteNote] = useState('');
   const [selectedThemes, setSelectedThemes] = useState<number[]>([]);
@@ -76,14 +76,15 @@ export default function AddCoffeePage() {
     }
 
     const coffee = await addCoffee(params);
+    return coffee;
   };
 
   const onSubmit = async () => {
     const isValid = await trigger();
     if (isValid) {
-      await submitCoffee(step === 1 ? false : true);
-      if (step === 2) {
-        setStep(step + 1);
+      const coffee = await submitCoffee(step === 1 ? false : true);
+      if (coffee) {
+        setStep(3);
       }
     }
   };
@@ -110,9 +111,18 @@ export default function AddCoffeePage() {
       <div className="page-container container">
         <div className="flex flex-col gap-16">
           <div className="mb-16 flex w-full flex-col">
-            <h3 className="title-1 mb-8 text-center">Ajouter un café</h3>
+            <h3 className="title-1 mb-8 text-center">
+              {step === 3 ? 'Bravo!' : 'Ajouter un café'}
+            </h3>
+            {step === 3 && (
+              <p className="text-center text-sm text-gray-500">
+                Votre café a bien été créé.
+              </p>
+            )}
             <p className="text-center text-sm text-gray-500">
-              Ajoutez un café pour partager votre expérience avec vos amis
+              {step === 3
+                ? 'En voilà une amitié durable et inspirante !'
+                : 'Ajoutez un café pour partager votre expérience avec vos amis'}
             </p>
           </div>
 
@@ -315,16 +325,14 @@ export default function AddCoffeePage() {
                       </Button>
                     </div>
                     <div className="flex flex-wrap gap-16">
-                      {THEMES.map(
-                        (theme: { id: number; name: string; slug: string }) => (
-                          <Checkbox
-                            key={theme.id}
-                            label={theme.name}
-                            checked={selectedThemes.includes(theme.id)}
-                            onChange={() => handleThemeToggle(theme.id)}
-                          />
-                        )
-                      )}
+                      {themes.map((theme: Theme) => (
+                        <Checkbox
+                          key={theme.id}
+                          label={theme.name}
+                          checked={selectedThemes.includes(Number(theme.id))}
+                          onChange={() => handleThemeToggle(Number(theme.id))}
+                        />
+                      ))}
                     </div>
                   </div>
 
@@ -384,6 +392,33 @@ export default function AddCoffeePage() {
                   </div>
                 </div>
               </>
+            )}
+
+            {step === 3 && (
+              <div className="mx-auto flex flex-col items-center gap-16">
+                <div className="flex w-full gap-4">
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => navigate('/')}
+                    className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                  >
+                    <Home className="size-5" />
+                    Aller à l'accueil
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    onClick={() => navigate('/cafes')}
+                    className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
+                  >
+                    <Coffee className="size-5" />
+                    Voir les cafés
+                  </Button>
+                </div>
+              </div>
             )}
           </form>
         </div>

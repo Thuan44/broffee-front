@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
 import {
   Plus,
-  ArrowRight,
   Image,
   Coffee,
   MapPinHouse,
@@ -104,7 +103,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-4 gap-16">
             <ActionButton
               label="Tous les cafés"
-              icon={<ArrowRight className="h-5 w-5" />}
+              icon={<Coffee className="h-5 w-5" />}
               onClick={() => navigate('/cafes')}
             />
             <ActionButton

@@ -3,6 +3,7 @@ import type {
   AddCoffeRequest,
   Coffee,
   CoffeesResponse,
+  Theme,
 } from '@/types/api/coffee.types';
 
 export const coffeeService = {
@@ -33,5 +34,9 @@ export const coffeeService = {
 
   async create(data: AddCoffeRequest): Promise<Coffee> {
     return apiClient.post<Coffee>('/coffees', data);
+  },
+
+  async getThemes(userId: string): Promise<Theme[]> {
+    return apiClient.get<Theme[]>(`/coffees/themes/${userId}`);
   },
 };

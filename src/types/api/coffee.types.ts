@@ -1,6 +1,7 @@
 export interface Theme {
   id: string;
   name: string;
+  slug: string;
 }
 
 export interface Coffee {

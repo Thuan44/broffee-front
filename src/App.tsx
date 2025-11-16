@@ -1,9 +1,20 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { routes, defaultRoute } from './config/routes';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
+import { useCoffees } from './hooks/useCoffees';
+import { useAuthStore } from './stores/authStore';
 
 function App() {
+  const { user } = useAuthStore();
+  const { loadThemes, themes } = useCoffees();
+
+  useEffect(() => {
+    if (user?.id && themes.length === 0) {
+      loadThemes(user.id);
+    }
+  }, [loadThemes, user?.id, themes.length]);
+
   return (
     <BrowserRouter>
       <Suspense

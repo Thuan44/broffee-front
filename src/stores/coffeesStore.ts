@@ -5,6 +5,7 @@ import type {
   AddCoffeRequest,
   Coffee,
   CoffeesResponse,
+  Theme,
 } from '@/types/api/coffee.types';
 
 interface CoffeesState {
@@ -31,6 +32,7 @@ interface CoffeesState {
   isLoading: boolean;
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
+  loadThemes: (userId: string) => Promise<Theme[] | null>;
   clearError: () => void;
 }
 
@@ -124,6 +126,19 @@ export const useCoffeeStore = create<CoffeesState>()(
               : 'Erreur lors de la création du café';
           set({ isLoading: false, error: message });
           return null;
+        }
+      },
+
+      loadThemes: async (userId: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          const themes = await coffeeService.getThemes(userId);
+          set({ themes, isLoading: false, error: null });
+        } catch (error) {
+          set({
+            isLoading: false,
+            error: 'Erreur lors du chargement des thèmes',
+          });
         }
       },
 
