@@ -9,3 +9,11 @@ export interface User {
   createdAt?: string;
   updatedAt?: string;
 }
+
+export interface UserStats {
+  total_coffes: number;
+  total_locations: number;
+  total_hours_spent: number;
+  total_themes: number;
+  average_rating: number;
+}

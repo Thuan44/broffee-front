@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { authService } from '@/services/api/auth.service';
-import type { User } from '@/types/api/user.types';
+import { userService } from '@/services/api/user.service';
+import type { User, UserStats } from '@/types/api/user.types';
 import type { RegisterDto } from '@/types/api/auth.types';
 
 interface AuthState {
   user: User | null;
+  stats: UserStats | null;
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -15,6 +17,7 @@ interface AuthState {
   logout: () => void;
   refreshToken: () => Promise<void>;
   updateUser: (user: Partial<User>) => void;
+  getUserStats: () => Promise<UserStats | null>;
   clearError: () => void;
 }
 
@@ -39,6 +42,7 @@ const loadInitialState = () => {
   return {
     token: null,
     user: null,
+    stats: null,
     isAuthenticated: false,
   };
 };
@@ -143,6 +147,13 @@ export const useAuthStore = create<AuthState>()(
           localStorage.setItem('auth_user', JSON.stringify(updatedUser));
           set({ user: updatedUser });
         }
+      },
+
+      getUserStats: async () => {
+        const { user } = get();
+        if (!user) return;
+        const response = await userService.getUserStats(user.id);
+        set({ stats: response });
       },
 
       clearError: () => {

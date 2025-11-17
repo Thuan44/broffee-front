@@ -9,11 +9,13 @@ function App() {
   const { user } = useAuthStore();
   const { loadThemes, themes, loadConnectedUsers, connectedUsers } =
     useCoffees();
+  const { getUserStats } = useAuthStore();
 
   useEffect(() => {
     if (user?.id && themes.length === 0) {
       loadThemes(user.id);
       loadConnectedUsers(user.id);
+      getUserStats();
     }
   }, [loadThemes, user?.id, themes.length]);
 
