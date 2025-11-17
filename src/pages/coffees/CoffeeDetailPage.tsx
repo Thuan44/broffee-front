@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { Coffee } from '@/types/api/coffee.types';
 import { CustomLink } from '@/components/ui/custom-link';
+import { User } from '@/types/api/user.types';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -25,7 +26,18 @@ function formatTime(timeString: string): string {
 export default function CoffeeDetailPage() {
   const { id } = useParams();
   const [coffee, setCoffee] = useState<Coffee | null>(null);
-  const { getCoffeeById, isLoading } = useCoffees();
+  const { getCoffeeById, isLoading, connectedUsers } = useCoffees();
+  const [friend, setFriend] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (connectedUsers?.length > 0) {
+      const friend = connectedUsers.find(
+        (user: User) =>
+          user.id === coffee?.user_one_id || user.id === coffee?.user_two_id
+      );
+      setFriend(friend || null);
+    }
+  }, [connectedUsers, coffee]);
 
   useEffect(() => {
     if (!id) return;
@@ -125,7 +137,7 @@ export default function CoffeeDetailPage() {
               </div>
 
               {coffee.location && (
-                <div className="flex items-center gap-8">
+                <div className="flex items-center gap-4">
                   <MapPin className="size-5 text-gray-600" />
                   <span className="text-sm text-black lg:text-base">
                     {coffee.location}
@@ -133,14 +145,14 @@ export default function CoffeeDetailPage() {
                 </div>
               )}
 
-              <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
-                <div className="flex items-center gap-8">
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
+                <div className="flex items-center gap-4">
                   <Calendar className="size-5 text-gray-600" />
                   <span className="text-sm text-black lg:text-base">
                     {formatDate(coffee.date)}
                   </span>
                 </div>
-                <div className="flex items-center gap-8">
+                <div className="flex items-center gap-4">
                   <Clock className="size-5 text-gray-600" />
                   <span className="text-sm text-black lg:text-base">
                     De {formatTime(coffee.start_time)} à{' '}
@@ -148,6 +160,11 @@ export default function CoffeeDetailPage() {
                   </span>
                 </div>
               </div>
+              {friend && (
+                <div className="flex items-center gap-4 text-sm lg:text-base">
+                  avec <span className="font-bold">{friend?.username}</span>
+                </div>
+              )}
               <CustomLink
                 to={`/modifier-cafe/${id}`}
                 variant="ghost"

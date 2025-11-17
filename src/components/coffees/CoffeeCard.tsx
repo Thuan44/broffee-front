@@ -2,9 +2,6 @@ import { Star } from 'lucide-react';
 import type { Coffee } from '@/types/api/coffee.types';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
-import { User } from '@/types/api/user.types';
-import { useCoffees } from '@/hooks/useCoffees';
-
 interface CoffeeCardProps {
   coffee: Coffee;
 }
@@ -20,11 +17,6 @@ function formatDate(dateString: string): string {
 }
 
 export function CoffeeCard({ coffee }: CoffeeCardProps) {
-  const { connectedUsers } = useCoffees();
-  const friend = connectedUsers.find(
-    (user: User) =>
-      user.id === coffee.user_one_id || user.id === coffee.user_two_id
-  );
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
       <Star
