@@ -77,6 +77,15 @@ export const routes: RouteConfig[] = [
     description: "Formulaire d'ajout d'un nouveau café",
   },
   {
+    path: '/modifier-cafe/:id',
+    component: AddCoffeePage,
+    props: {},
+    isProtected: true,
+    layout: 'default',
+    title: 'Modifier un café',
+    description: "Formulaire de modification d'un café",
+  },
+  {
     path: '/cafes/:page?',
     component: CoffeeListingPage,
     props: {

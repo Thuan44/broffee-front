@@ -83,6 +83,15 @@ export const apiClient = {
     return handleResponse<T>(response);
   },
 
+  async patch<T>(endpoint: string, data?: unknown): Promise<T> {
+    const response = await fetch(`${env.API_BASE_URL}${endpoint}`, {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: data ? JSON.stringify(data) : undefined,
+    });
+    return handleResponse<T>(response);
+  },
+
   async delete<T>(endpoint: string): Promise<T> {
     const response = await fetch(`${env.API_BASE_URL}${endpoint}`, {
       method: 'DELETE',

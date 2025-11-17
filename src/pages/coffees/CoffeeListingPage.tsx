@@ -138,7 +138,7 @@ export default function CoffeeListingPage() {
               <div className="border-primary inline-block h-32 w-32 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
             </div>
           ) : coffees.length > 0 ? (
-            <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
               {coffees.map((coffee: Coffee) => (
                 <CoffeeCard key={coffee.id} coffee={coffee} />
               ))}

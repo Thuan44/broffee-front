@@ -1,11 +1,12 @@
 import { Layout } from '@/components/layout/Layout';
 import { useParams } from 'react-router-dom';
 import { useCoffees } from '@/hooks/useCoffees';
-import { Star, MapPin, Calendar, Clock } from 'lucide-react';
+import { Star, MapPin, Calendar, Clock, SquarePen } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { Coffee } from '@/types/api/coffee.types';
+import { CustomLink } from '@/components/ui/custom-link';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -93,18 +94,20 @@ export default function CoffeeDetailPage() {
                 </p>
               </>
             )}
-            {coffee.themes && coffee.themes.length > 0 && (
-              <div className="flex flex-wrap gap-8">
-                {coffee.themes.map((theme) => (
-                  <Badge
-                    key={theme.id}
-                    className="min-w-[50px] border border-gray-200 bg-white/95 text-black hover:bg-white"
-                  >
-                    {theme.name}
-                  </Badge>
-                ))}
-              </div>
-            )}
+            <div>
+              {coffee.themes && coffee.themes.length > 0 && (
+                <div className="flex flex-wrap gap-8">
+                  {coffee.themes.map((theme) => (
+                    <Badge
+                      key={theme.id}
+                      className="min-w-[50px] border border-gray-200 bg-white/95 text-black hover:bg-white"
+                    >
+                      {theme.name}
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <img
             src={coffee.image || 'https://picsum.photos/800'}
@@ -145,6 +148,13 @@ export default function CoffeeDetailPage() {
                   </span>
                 </div>
               </div>
+              <CustomLink
+                to={`/modifier-cafe/${id}`}
+                variant="ghost"
+                className="absolute right-16 bottom-4 px-0"
+              >
+                <SquarePen className="size-5" />
+              </CustomLink>
             </div>
 
             {coffee.complete_note && (

@@ -5,6 +5,7 @@ import type {
   Coffee,
   CoffeesResponse,
   Theme,
+  UpdateCoffeRequest,
 } from '@/types/api/coffee.types';
 
 export const coffeeService = {
@@ -39,6 +40,10 @@ export const coffeeService = {
 
   async create(data: AddCoffeRequest): Promise<Coffee> {
     return apiClient.post<Coffee>('/coffees', data);
+  },
+
+  async update(id: string, data: UpdateCoffeRequest): Promise<Coffee> {
+    return apiClient.patch<Coffee>(`/coffees/${id}`, data);
   },
 
   async indexThemes(userId: string): Promise<Theme[]> {

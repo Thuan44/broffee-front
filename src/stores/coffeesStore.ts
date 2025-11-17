@@ -6,6 +6,7 @@ import type {
   Coffee,
   CoffeesResponse,
   Theme,
+  UpdateCoffeRequest,
 } from '@/types/api/coffee.types';
 import { User } from '@/types/api/user.types';
 
@@ -32,6 +33,10 @@ interface CoffeesState {
     search?: string;
   }) => Promise<CoffeesResponse | null>;
   getCoffeeById: (id: string) => Promise<Coffee | null>;
+  updateCoffee: (
+    id: string,
+    data: UpdateCoffeRequest
+  ) => Promise<Coffee | null>;
   isLoading: boolean;
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
@@ -144,6 +149,25 @@ export const useCoffeeStore = create<CoffeesState>()(
             error instanceof Error
               ? error.message
               : 'Erreur lors de la création du café';
+          set({ isLoading: false, error: message });
+          return null;
+        }
+      },
+
+      updateCoffee: async (
+        id: string,
+        data: UpdateCoffeRequest
+      ): Promise<Coffee | null> => {
+        set({ isLoading: true, error: null });
+        try {
+          const coffee = await coffeeService.update(id, data);
+          set({ isLoading: false, error: null });
+          return coffee;
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors de la modification du café';
           set({ isLoading: false, error: message });
           return null;
         }

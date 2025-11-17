@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   Save,
   ArrowRight,
@@ -23,53 +23,124 @@ import {
   coffeeGeneralInfoSchema,
   type CoffeeGeneralInfoFormData,
 } from '@/utils/validators';
-import { AddCoffeRequest, Theme } from '@/types/api/coffee.types';
+import {
+  AddCoffeRequest,
+  Theme,
+  UpdateCoffeRequest,
+  Coffee as CoffeeType,
+} from '@/types/api/coffee.types';
 import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function AddCoffeePage() {
-  const { themes, connectedUsers } = useCoffees();
+  const { id } = useParams<{ id: string }>();
+  const isEditMode = !!id;
   const {
     register,
     handleSubmit,
     trigger,
     getValues,
+    reset,
     formState: { errors },
   } = useForm<CoffeeGeneralInfoFormData>({
     resolver: zodResolver(coffeeGeneralInfoSchema),
   });
-  const { addCoffee } = useCoffees();
+  const {
+    themes,
+    connectedUsers,
+    addCoffee,
+    updateCoffee,
+    getCoffeeById,
+    isLoading,
+  } = useCoffees();
   const { user } = useAuthStore();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [completeNote, setCompleteNote] = useState('');
   const [selectedThemes, setSelectedThemes] = useState<number[]>([]);
   const [rating, setRating] = useState(0);
+  const [coffee, setCoffee] = useState<CoffeeType | null>(null);
+
+  useEffect(() => {
+    if (isEditMode && id && user) {
+      const fetchCoffee = async () => {
+        const fetchedCoffee = await getCoffeeById(id);
+        if (fetchedCoffee) {
+          setCoffee(fetchedCoffee);
+
+          reset({
+            title: fetchedCoffee.title,
+            location: fetchedCoffee.location,
+            date: fetchedCoffee.date,
+            start_time: fetchedCoffee.start_time,
+            end_time: fetchedCoffee.end_time,
+            summary: fetchedCoffee.summary || '',
+            friend_id:
+              fetchedCoffee.user_one_id === user.id
+                ? fetchedCoffee.user_two_id
+                : fetchedCoffee.user_one_id,
+          });
+
+          setCompleteNote(fetchedCoffee.complete_note || '');
+          setRating(fetchedCoffee.rating || 0);
+          setSelectedThemes(
+            fetchedCoffee.themes?.map((theme) => Number(theme.id)) || []
+          );
+        }
+      };
+      fetchCoffee();
+    }
+  }, [isEditMode, id, user, getCoffeeById, reset]);
 
   const submitCoffee = async (includeStep2Data: boolean) => {
     if (!user) return;
 
     const values = getValues();
-    const params: AddCoffeRequest = {
-      title: values.title,
-      location: values.location,
-      date: values.date,
-      start_time: values.start_time,
-      end_time: values.end_time,
-      summary: values.summary,
-      user_one_id: values.friend_id,
-      user_two_id: user.id,
-    };
 
-    if (includeStep2Data) {
-      params.complete_note = completeNote || undefined;
-      params.rating = rating > 0 ? rating : undefined;
-      params.theme_ids = selectedThemes.length > 0 ? selectedThemes : undefined;
+    if (isEditMode && id) {
+      const params: UpdateCoffeRequest = {
+        title: values.title,
+        location: values.location,
+        date: values.date,
+        start_time: values.start_time,
+        end_time: values.end_time,
+        summary: values.summary,
+        user_one_id: values.friend_id,
+        user_two_id: user.id,
+      };
+
+      if (includeStep2Data) {
+        params.complete_note = completeNote || undefined;
+        params.rating = rating > 0 ? rating : undefined;
+        params.theme_ids =
+          selectedThemes.length > 0 ? selectedThemes : undefined;
+      }
+
+      const updatedCoffee = await updateCoffee(id, params);
+      return updatedCoffee;
+    } else {
+      const params: AddCoffeRequest = {
+        title: values.title,
+        location: values.location,
+        date: values.date,
+        start_time: values.start_time,
+        end_time: values.end_time,
+        summary: values.summary,
+        user_one_id: values.friend_id,
+        user_two_id: user.id,
+      };
+
+      if (includeStep2Data) {
+        params.complete_note = completeNote || undefined;
+        params.rating = rating > 0 ? rating : undefined;
+        params.theme_ids =
+          selectedThemes.length > 0 ? selectedThemes : undefined;
+      }
+
+      const newCoffee = await addCoffee(params);
+      return newCoffee;
     }
-
-    const coffee = await addCoffee(params);
-    return coffee;
   };
 
   const onSubmit = async () => {
@@ -99,23 +170,43 @@ export default function AddCoffeePage() {
     setRating(index + 1);
   };
 
+  if (isEditMode && isLoading && !coffee) {
+    return (
+      <Layout>
+        <div className="page-container container">
+          <div className="mt-60 flex items-center justify-center">
+            <div className="border-primary inline-block h-32 w-32 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
   return (
     <Layout>
       <div className="page-container container">
         <div className="flex flex-col gap-16">
           <div className="mb-16 flex w-full flex-col">
             <h3 className="title-1 mb-8 text-center">
-              {step === 3 ? 'Bravo!' : 'Ajouter un café'}
+              {step === 3
+                ? 'Bravo!'
+                : isEditMode
+                  ? 'Modifier un café'
+                  : 'Ajouter un café'}
             </h3>
             {step === 3 && (
               <p className="text-center text-sm text-gray-500">
-                Votre café a bien été créé.
+                {isEditMode
+                  ? 'Votre café a bien été modifié.'
+                  : 'Votre café a bien été créé.'}
               </p>
             )}
             <p className="text-center text-sm text-gray-500">
               {step === 3
                 ? 'En voilà une amitié durable et inspirante !'
-                : 'Ajoutez un café pour partager votre expérience avec vos amis'}
+                : isEditMode
+                  ? 'Modifiez les informations de votre café'
+                  : 'Ajoutez un café pour partager votre expérience avec vos amis'}
             </p>
           </div>
 
@@ -263,7 +354,8 @@ export default function AddCoffeePage() {
                       size="lg"
                       className="flex w-[130px] items-center justify-center gap-8 p-8 text-sm"
                     >
-                      <Save className="size-5" /> Enregistrer
+                      <Save className="size-5" />{' '}
+                      {isEditMode ? 'Modifier' : 'Enregistrer'}
                     </Button>
                     <Button
                       type="button"
@@ -380,7 +472,8 @@ export default function AddCoffeePage() {
                       size="lg"
                       className="min-w-[130px] items-center justify-center gap-8 p-8 text-sm"
                     >
-                      <Check className="size-5" /> Créer le café
+                      <Check className="size-5" />{' '}
+                      {isEditMode ? 'Modifier' : 'Créer le café'}
                     </Button>
                   </div>
                 </div>
