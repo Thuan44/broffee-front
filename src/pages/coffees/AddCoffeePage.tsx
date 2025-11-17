@@ -30,10 +30,12 @@ import {
   UpdateCoffeRequest,
   Coffee as CoffeeType,
 } from '@/types/api/coffee.types';
+import { User } from '@/types/api/user.types';
 import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
 import { useState, useEffect } from 'react';
 import { CustomLink } from '@/components/ui/custom-link';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 export default function AddCoffeePage() {
   const { id } = useParams<{ id: string }>();
@@ -64,6 +66,9 @@ export default function AddCoffeePage() {
   const [selectedThemes, setSelectedThemes] = useState<number[]>([]);
   const [rating, setRating] = useState(0);
   const [coffee, setCoffee] = useState<CoffeeType | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [coffeeToDeleteId, setCoffeeToDeleteId] = useState<string | null>(null);
+  const [isDeletingCoffee, setIsDeletingCoffee] = useState(false);
 
   useEffect(() => {
     if (isEditMode && id && user) {
@@ -173,9 +178,27 @@ export default function AddCoffeePage() {
     setRating(index + 1);
   };
 
-  const handleDeleteCoffee = async (id: string) => {
-    await deleteCoffee(id);
-    navigate('/cafes');
+  const handleDeleteCoffee = () => {
+    if (!id) return;
+    setCoffeeToDeleteId(id);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const closeDeleteDialog = () => {
+    setIsDeleteDialogOpen(false);
+    setCoffeeToDeleteId(null);
+  };
+
+  const confirmDeleteCoffee = async () => {
+    if (!coffeeToDeleteId) return;
+    setIsDeletingCoffee(true);
+    try {
+      await deleteCoffee(coffeeToDeleteId);
+      navigate('/cafes');
+    } finally {
+      setIsDeletingCoffee(false);
+      closeDeleteDialog();
+    }
   };
 
   if (isEditMode && isLoading && !coffee) {
@@ -358,9 +381,9 @@ export default function AddCoffeePage() {
                   <div className="flex gap-4 self-end">
                     {isEditMode && (
                       <Button
-                        variant="outline"
-                        className="h-[44px] border-red-500 px-8 text-red-500"
-                        onClick={() => handleDeleteCoffee(id)}
+                        variant="ghost"
+                        className="h-[44px] px-8 text-red-700"
+                        onClick={handleDeleteCoffee}
                       >
                         <Trash className="size-5" />
                       </Button>
@@ -526,6 +549,17 @@ export default function AddCoffeePage() {
           </form>
         </div>
       </div>
+      <ConfirmDialog
+        open={isDeleteDialogOpen}
+        title="Supprimer ce café ?"
+        description="Cette action est définitive. Confirme la suppression de ce café et de toutes ses informations associées."
+        confirmLabel="Supprimer"
+        cancelLabel="Annuler"
+        onCancel={closeDeleteDialog}
+        onConfirm={confirmDeleteCoffee}
+        isLoading={isDeletingCoffee}
+        confirmButtonClassName="bg-red-700 hover:bg-red-800"
+      />
     </Layout>
   );
 }
