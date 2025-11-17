@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
 import {
@@ -38,13 +39,54 @@ function StatCard({ value, slug }: Stat) {
 
   const IconComponent = icons?.[slug as keyof typeof icons]?.icon;
   const label = icons?.[slug as keyof typeof icons]?.label;
+  const numericValue =
+    typeof value === 'number'
+      ? value
+      : Number.isNaN(Number(value))
+        ? undefined
+        : Number(value);
+  const [displayValue, setDisplayValue] = useState(
+    numericValue !== undefined ? 0 : value
+  );
+
+  useEffect(() => {
+    if (numericValue === undefined) {
+      setDisplayValue(value);
+      return;
+    }
+
+    let frameId: number;
+    const duration = 1000;
+    const start = performance.now();
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const nextValue = Math.round(numericValue * progress);
+      setDisplayValue(nextValue);
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(animate);
+      }
+    };
+
+    frameId = requestAnimationFrame(animate);
+
+    return () => {
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+      }
+    };
+  }, [numericValue, value]);
 
   return (
     <div className="border-primary/25 relative flex flex-col items-center justify-center rounded-lg border-1 bg-white/25 p-6 lg:h-[300px]">
       {IconComponent && (
         <IconComponent className="text-primary absolute top-16 left-16 size-24" />
       )}
-      <span className="text-4xl font-bold text-black lg:text-6xl">{value}</span>
+      <span className="text-4xl font-bold text-black lg:text-6xl">
+        {displayValue}
+      </span>
       <span className="mt-2 text-center text-sm text-black lg:text-lg">
         {label}
       </span>
