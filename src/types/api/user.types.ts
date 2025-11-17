@@ -11,7 +11,7 @@ export interface User {
 }
 
 export interface UserStats {
-  total_coffes: number;
+  total_coffees: number;
   total_locations: number;
   total_hours_spent: number;
   total_themes: number;

@@ -10,21 +10,34 @@ import {
 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { CustomLink } from '@/components/ui/custom-link';
-interface StatCardProps {
-  value: string;
-  label: string;
-  icon: 'coffee' | 'map-pin-house' | 'timer' | 'messages-square';
+
+interface Stat {
+  value: string | number;
+  slug: string;
 }
 
-function StatCard({ value, label, icon }: StatCardProps) {
+function StatCard({ value, slug }: Stat) {
   const icons = {
-    coffee: Coffee,
-    'map-pin-house': MapPinHouse,
-    timer: Timer,
-    'messages-square': MessagesSquare,
+    coffee: {
+      icon: Coffee,
+      label: 'cafés',
+    },
+    locations: {
+      icon: MapPinHouse,
+      label: 'lieux',
+    },
+    hours_spent: {
+      icon: Timer,
+      label: 'heures passées',
+    },
+    themes: {
+      icon: MessagesSquare,
+      label: 'sujets abordés',
+    },
   };
 
-  const IconComponent = icons[icon];
+  const IconComponent = icons?.[slug as keyof typeof icons]?.icon;
+  const label = icons?.[slug as keyof typeof icons]?.label;
 
   return (
     <div className="border-primary/25 relative flex flex-col items-center justify-center rounded-lg border-1 bg-white/25 p-6 lg:h-[300px]">
@@ -59,7 +72,7 @@ function ActionButton({ label, icon, onClick }: ActionButtonProps) {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { user, stats } = useAuthStore();
 
   return (
     <Layout>
@@ -90,14 +103,13 @@ export default function DashboardPage() {
           </div>
 
           <div className="mb-8 grid grid-cols-2 gap-16 lg:grid-cols-4">
-            <StatCard value="46" label="cafés" icon="coffee" />
-            <StatCard value="13" label="lieux" icon="map-pin-house" />
-            <StatCard value="87h" label="passées" icon="timer" />
+            <StatCard value={stats?.total_coffees || '0'} slug="coffee" />
+            <StatCard value={stats?.total_locations || '0'} slug="locations" />
             <StatCard
-              value="17"
-              label="sujets abordés"
-              icon="messages-square"
+              value={Math.round(stats?.total_hours_spent || 0)}
+              slug="hours_spent"
             />
+            <StatCard value={stats?.total_themes || '0'} slug="themes" />
           </div>
 
           <div className="grid grid-cols-4 gap-16">
