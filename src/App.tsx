@@ -9,15 +9,32 @@ function App() {
   const { user } = useAuthStore();
   const { loadThemes, themes, loadConnectedUsers, connectedUsers } =
     useCoffees();
-  const { getUserStats } = useAuthStore();
+  const { getUserStats, stats } = useAuthStore();
 
   useEffect(() => {
-    if (user?.id && themes.length === 0) {
-      loadThemes(user.id);
-      loadConnectedUsers(user.id);
-      getUserStats();
-    }
-  }, [loadThemes, user?.id, themes.length]);
+    if (!user?.id) return;
+
+    const hasThemes = themes.length > 0;
+    const hasConnections = connectedUsers.length > 0;
+    const hasStats = stats !== null;
+
+    if (hasThemes && hasConnections && hasStats) return;
+
+    const fetchUserContext = async () => {
+      await Promise.all([
+        hasThemes ? Promise.resolve() : loadThemes(user.id),
+        hasConnections ? Promise.resolve() : loadConnectedUsers(user.id),
+        getUserStats(),
+      ]).catch((error) => {
+        console.error(
+          "Erreur lors du chargement des données de l'utilisateur:",
+          error
+        );
+      });
+    };
+
+    void fetchUserContext();
+  }, [user?.id, loadThemes, loadConnectedUsers, getUserStats]);
 
   return (
     <BrowserRouter>

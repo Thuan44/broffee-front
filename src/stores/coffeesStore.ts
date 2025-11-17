@@ -55,6 +55,7 @@ const loadInitialState = () => {
     page: 1,
     limit: 9,
     themes: [],
+    connectedUsers: [],
   };
 };
 
