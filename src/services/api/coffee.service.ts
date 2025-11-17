@@ -46,6 +46,10 @@ export const coffeeService = {
     return apiClient.patch<Coffee>(`/coffees/${id}`, data);
   },
 
+  async delete(id: string): Promise<void> {
+    return apiClient.delete<void>(`/coffees/${id}`);
+  },
+
   async indexThemes(userId: string): Promise<Theme[]> {
     return apiClient.get<Theme[]>(`/coffees/themes/${userId}`);
   },

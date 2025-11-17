@@ -40,7 +40,21 @@ async function handleResponse<T>(response: Response): Promise<T> {
     );
   }
 
-  return response.json();
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  const rawBody = await response.text();
+
+  if (!rawBody) {
+    return undefined as T;
+  }
+
+  try {
+    return JSON.parse(rawBody) as T;
+  } catch {
+    return rawBody as unknown as T;
+  }
 }
 
 function getAuthHeaders(): HeadersInit {

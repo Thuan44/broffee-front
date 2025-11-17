@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   Coffee,
   Home,
+  Trash,
 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ import {
 import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
 import { useState, useEffect } from 'react';
+import { CustomLink } from '@/components/ui/custom-link';
 
 export default function AddCoffeePage() {
   const { id } = useParams<{ id: string }>();
@@ -53,6 +55,7 @@ export default function AddCoffeePage() {
     updateCoffee,
     getCoffeeById,
     isLoading,
+    deleteCoffee,
   } = useCoffees();
   const { user } = useAuthStore();
   const navigate = useNavigate();
@@ -170,6 +173,11 @@ export default function AddCoffeePage() {
     setRating(index + 1);
   };
 
+  const handleDeleteCoffee = async (id: string) => {
+    await deleteCoffee(id);
+    navigate('/cafes');
+  };
+
   if (isEditMode && isLoading && !coffee) {
     return (
       <Layout>
@@ -252,7 +260,7 @@ export default function AddCoffeePage() {
                       <option value="" className="text-gray-500">
                         Sélectionnez un ami
                       </option>
-                      {connectedUsers.map((friend) => (
+                      {connectedUsers?.map((friend: User) => (
                         <option key={friend.id} value={friend.id}>
                           {friend.username}
                         </option>
@@ -348,6 +356,15 @@ export default function AddCoffeePage() {
                   </div>
 
                   <div className="flex gap-4 self-end">
+                    {isEditMode && (
+                      <Button
+                        variant="outline"
+                        className="h-[44px] border-red-500 px-8 text-red-500"
+                        onClick={() => handleDeleteCoffee(id)}
+                      >
+                        <Trash className="size-5" />
+                      </Button>
+                    )}
                     <Button
                       type="submit"
                       variant="primary"

@@ -37,6 +37,7 @@ interface CoffeesState {
     id: string,
     data: UpdateCoffeRequest
   ) => Promise<Coffee | null>;
+  deleteCoffee: (id: string) => Promise<void>;
   isLoading: boolean;
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
@@ -170,6 +171,21 @@ export const useCoffeeStore = create<CoffeesState>()(
               : 'Erreur lors de la modification du café';
           set({ isLoading: false, error: message });
           return null;
+        }
+      },
+
+      deleteCoffee: async (id: string): Promise<void> => {
+        set({ isLoading: true, error: null });
+        try {
+          await coffeeService.delete(id);
+          set({ isLoading: false, error: null });
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors de la suppression du café';
+          set({ isLoading: false, error: message });
+          throw error;
         }
       },
 
