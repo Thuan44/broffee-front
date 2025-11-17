@@ -9,6 +9,7 @@ import type {
   UpdateCoffeRequest,
 } from '@/types/api/coffee.types';
 import { User } from '@/types/api/user.types';
+import { useAuthStore } from './authStore';
 
 interface CoffeesState {
   coffees: Coffee[];
@@ -144,6 +145,7 @@ export const useCoffeeStore = create<CoffeesState>()(
         set({ isLoading: true, error: null });
         try {
           const coffee = await coffeeService.create(data);
+          await useAuthStore.getState().getUserStats();
           set({ isLoading: false, error: null });
           return coffee;
         } catch (error) {
