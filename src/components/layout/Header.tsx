@@ -55,11 +55,6 @@ export function Header({ title, showBack, actions }: HeaderProps) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link to="/settings" className="flex items-center gap-2">
-                    <span>Paramètres</span>
-                  </Link>
-                </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout}>
                   <span>Déconnexion</span>
                 </DropdownMenuItem>

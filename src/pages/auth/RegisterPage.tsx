@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Layout } from '@/components/layout/Layout';
+import { Lock } from 'lucide-react';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -37,8 +38,9 @@ export default function RegisterPage() {
   const onSubmit = async (data: RegisterFormData) => {
     clearError();
     try {
-      await registerUser(data);
-      navigate('/');
+      // TODO: Implement registration
+      // await registerUser(data);
+      // navigate('/');
     } catch (err) {
       // Error is handled by the store
     }
@@ -65,8 +67,16 @@ export default function RegisterPage() {
             <CardContent>
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-16"
+                className="relative flex cursor-not-allowed flex-col gap-16"
               >
+                <div className="absolute top-1/2 left-1/2 z-20 flex h-[calc(100%+30px)] w-[calc(100%+30px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-black/60 backdrop-blur-[2px]">
+                  <div className="flex flex-col items-center gap-8">
+                    <Lock className="size-5 text-white" />
+                    <p className="text-center text-sm text-white">
+                      Cette fonctionnalité n'est pas encore disponible
+                    </p>
+                  </div>
+                </div>
                 {error && (
                   <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                     {error}
@@ -133,7 +143,7 @@ export default function RegisterPage() {
                   )}
                 </div>
 
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full" disabled>
                   {isLoading ? 'Inscription...' : "S'inscrire"}
                 </Button>
               </form>

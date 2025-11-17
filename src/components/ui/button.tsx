@@ -10,12 +10,20 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant = 'primary', size = 'md', type = 'button', ...props },
+    {
+      className,
+      variant = 'primary',
+      size = 'md',
+      type = 'button',
+      disabled = false,
+      ...props
+    },
     ref
   ) => {
     return (
       <button
         type={type}
+        disabled={disabled}
         className={cn(
           'inline-flex items-center justify-center rounded-md font-medium transition-colors',
           'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
