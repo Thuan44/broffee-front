@@ -21,11 +21,11 @@ function StatCard({ value, slug }: Stat) {
   const icons = {
     coffee: {
       icon: Coffee,
-      label: 'cafés',
+      label: 'cafés pris',
     },
     locations: {
       icon: MapPinHouse,
-      label: 'lieux',
+      label: 'lieux visités',
     },
     hours_spent: {
       icon: Timer,

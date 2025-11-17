@@ -33,8 +33,8 @@ import {
 import { User } from '@/types/api/user.types';
 import { useAuthStore } from '@/stores/authStore';
 import { useCoffees } from '@/hooks/useCoffees';
+import { useUploadImage } from '@/hooks/useUploadImage';
 import { useState, useEffect } from 'react';
-import { CustomLink } from '@/components/ui/custom-link';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 export default function AddCoffeePage() {
@@ -56,8 +56,9 @@ export default function AddCoffeePage() {
     addCoffee,
     updateCoffee,
     getCoffeeById,
-    isLoading,
     deleteCoffee,
+    isLoading,
+    error,
   } = useCoffees();
   const { user } = useAuthStore();
   const navigate = useNavigate();
@@ -69,6 +70,13 @@ export default function AddCoffeePage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [coffeeToDeleteId, setCoffeeToDeleteId] = useState<string | null>(null);
   const [isDeletingCoffee, setIsDeletingCoffee] = useState(false);
+  const {
+    selectedImage,
+    imageError,
+    imagePreview,
+    handleImageChange,
+    convertImageToBase64,
+  } = useUploadImage();
 
   useEffect(() => {
     if (isEditMode && id && user) {
@@ -144,6 +152,9 @@ export default function AddCoffeePage() {
         params.rating = rating > 0 ? rating : undefined;
         params.theme_ids =
           selectedThemes.length > 0 ? selectedThemes : undefined;
+        if (selectedImage) {
+          params.image = await convertImageToBase64(selectedImage);
+        }
       }
 
       const newCoffee = await addCoffee(params);
@@ -255,6 +266,10 @@ export default function AddCoffeePage() {
                     Informations générales
                   </h2>
                 </div>
+
+                {error && (
+                  <p className="text-center text-sm text-red-600">{error}</p>
+                )}
 
                 <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
                   <div>
@@ -423,6 +438,10 @@ export default function AddCoffeePage() {
                   </h2>
                 </div>
 
+                {error && (
+                  <p className="text-center text-sm text-red-600">{error}</p>
+                )}
+
                 <div className="mx-auto flex w-full max-w-sm flex-col gap-16">
                   <div>
                     <Label htmlFor="complete_note">Note complète</Label>
@@ -462,16 +481,39 @@ export default function AddCoffeePage() {
                   </div>
 
                   <div>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="lg"
-                      disabled
-                      className="flex w-full items-center justify-start gap-8"
-                    >
-                      <ImageIcon className="size-5" />
-                      Ajouter une image souvenir
-                    </Button>
+                    <Label htmlFor="image">Image souvenir</Label>
+                    <div className="relative">
+                      <Input
+                        id="image"
+                        type="file"
+                        accept="image/png,image/webp,image/avif,image/jpeg,image/jpg"
+                        onChange={handleImageChange}
+                        className="hidden"
+                      />
+                      <label
+                        htmlFor="image"
+                        className="flex h-10 w-full cursor-pointer items-center justify-start gap-8 rounded-md border border-gray-300 bg-white px-3 py-2 text-base hover:bg-gray-50"
+                      >
+                        <ImageIcon className="size-5 text-gray-400" />
+                        <span className="text-sm text-gray-500">
+                          {selectedImage
+                            ? selectedImage.name
+                            : 'Ajouter une image souvenir'}
+                        </span>
+                      </label>
+                    </div>
+                    {imageError && (
+                      <p className="mt-1 text-sm text-red-600">{imageError}</p>
+                    )}
+                    {imagePreview && (
+                      <div className="mt-4">
+                        <img
+                          src={imagePreview}
+                          alt="Aperçu"
+                          className="h-32 w-32 rounded-md object-cover"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div>
@@ -482,7 +524,7 @@ export default function AddCoffeePage() {
                           key={index}
                           type="button"
                           onClick={() => handleStarClick(index)}
-                          className="focus:outline-none"
+                          className="cursor-pointer focus:outline-none"
                         >
                           <Star
                             className={`size-6 transition-colors ${

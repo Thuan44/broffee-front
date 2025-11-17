@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { Coffee } from '@/types/api/coffee.types';
 import { CustomLink } from '@/components/ui/custom-link';
 import { User } from '@/types/api/user.types';
+import { env } from '@/config/env';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -28,6 +29,7 @@ export default function CoffeeDetailPage() {
   const [coffee, setCoffee] = useState<Coffee | null>(null);
   const { getCoffeeById, isLoading, connectedUsers } = useCoffees();
   const [friend, setFriend] = useState<User | null>(null);
+  const apiUrl = env.API_BASE_URL;
 
   useEffect(() => {
     if (connectedUsers?.length > 0) {
@@ -122,7 +124,11 @@ export default function CoffeeDetailPage() {
             </div>
           </div>
           <img
-            src={coffee.image || 'https://picsum.photos/800'}
+            src={
+              coffee.image
+                ? `${apiUrl}${coffee.image}`
+                : 'https://picsum.photos/800'
+            }
             alt={coffee.title}
             className="h-full w-full object-cover"
           />
@@ -133,7 +139,7 @@ export default function CoffeeDetailPage() {
           <div className="flex flex-col gap-32">
             <div className="relative flex flex-col gap-12 rounded-lg border border-gray-200 bg-white/50 p-16">
               <div className="absolute top-16 right-16 flex items-center gap-4">
-                {renderStars(coffee.rating)}
+                {renderStars(coffee.rating || 0)}
               </div>
 
               {coffee.location && (

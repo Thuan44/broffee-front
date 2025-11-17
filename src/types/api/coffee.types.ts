@@ -7,14 +7,14 @@ export interface Theme {
 export interface Coffee {
   id: string;
   title: string;
-  image: string;
+  image?: string;
   location: string;
   date: string;
   start_time: string;
   end_time: string;
   summary?: string;
-  complete_note: string;
-  rating: number;
+  complete_note?: string;
+  rating?: number;
   themes: Theme[];
   user_one_id: string;
   user_two_id: string;
@@ -40,6 +40,7 @@ export interface AddCoffeRequest {
   complete_note?: string;
   rating?: number;
   theme_ids?: number[];
+  image?: string;
 }
 
 export interface UpdateCoffeRequest {
@@ -54,4 +55,5 @@ export interface UpdateCoffeRequest {
   complete_note?: string;
   rating?: number;
   theme_ids?: number[];
+  image?: string;
 }

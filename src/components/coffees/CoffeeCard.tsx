@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import type { Coffee } from '@/types/api/coffee.types';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
+import { env } from '@/config/env';
 interface CoffeeCardProps {
   coffee: Coffee;
 }
@@ -17,6 +18,8 @@ function formatDate(dateString: string): string {
 }
 
 export function CoffeeCard({ coffee }: CoffeeCardProps) {
+  const apiUrl = env.API_BASE_URL;
+
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
       <Star
@@ -37,9 +40,15 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
     >
       <div className="relative h-[200px] w-full overflow-hidden lg:h-[250px]">
         <img
-          src={coffee.image || 'https://picsum.photos/800'}
+          src={
+            coffee.image
+              ? `${apiUrl}${coffee.image}`
+              : 'https://picsum.photos/800'
+          }
           alt={coffee.title}
           className="h-full w-full object-cover"
+          width={500}
+          height={200}
         />
         <div className="bg-primary/20 h-full w-full" />
         {coffee.location && (
