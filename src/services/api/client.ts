@@ -24,6 +24,13 @@ export class ApiClientError extends Error {
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
+    if (response.status === 401) {
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('auth_user');
+      window.location.replace('/connexion');
+      throw new ApiClientError('Non autorisé', 401);
+    }
+
     let errorData: ApiError;
     try {
       errorData = await response.json();
