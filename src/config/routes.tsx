@@ -1,5 +1,6 @@
 import { RouteObject } from 'react-router-dom';
 import { lazy } from 'react';
+import Gallery from '@/pages/gallery/Gallery';
 
 // Lazy loading des pages pour optimiser le bundle
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -111,21 +112,15 @@ export const routes: RouteConfig[] = [
     description:
       "Page détaillée d'un café avec photos, évaluations et informations",
   },
-  // {
-  //   path: '/gallery',
-  //   component: GalleryPage,
-  //   props: {
-  //     // Query params supportés:
-  //     // - cafeId?: string (filtrer par café)
-  //     // - userId?: string (filtrer par utilisateur)
-  //     // - page?: number (pagination)
-  //     // - limit?: number (nombre d'éléments par page)
-  //   },
-  //   isProtected: true,
-  //   layout: 'default',
-  //   title: 'Galerie',
-  //   description: 'Galerie de photos des cafés',
-  // },
+  {
+    path: '/galerie',
+    component: Gallery,
+    props: {},
+    isProtected: true,
+    layout: 'default',
+    title: 'Galerie',
+    description: 'Galerie de photos des cafés',
+  },
   // {
   //   path: '/settings',
   //   component: SettingsPage,

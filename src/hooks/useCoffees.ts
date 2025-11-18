@@ -17,6 +17,8 @@ export function useCoffees() {
     limit,
     themes,
     connectedUsers,
+    getImagesByUser,
+    images,
   } = useCoffeeStore();
 
   return {
@@ -35,5 +37,7 @@ export function useCoffees() {
     limit,
     themes,
     connectedUsers,
+    getImagesByUser,
+    images,
   };
 }

@@ -44,6 +44,8 @@ interface CoffeesState {
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
   loadConnectedUsers: (userId: string) => Promise<User[] | null>;
+  getImagesByUser: (userId: string) => Promise<string[] | null>;
+  images: string[];
   clearError: () => void;
 }
 
@@ -57,6 +59,7 @@ const loadInitialState = () => {
     limit: 9,
     themes: [],
     connectedUsers: [],
+    images: [],
   };
 };
 
@@ -214,6 +217,19 @@ export const useCoffeeStore = create<CoffeesState>()(
           set({
             isLoading: false,
             error: 'Erreur lors du chargement des utilisateurs connectés',
+          });
+        }
+      },
+
+      getImagesByUser: async (userId: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          const images = await coffeeService.indexImagesByUser(userId);
+          set({ images: images.data, isLoading: false, error: null });
+        } catch (error) {
+          set({
+            isLoading: false,
+            error: 'Erreur lors du chargement des images',
           });
         }
       },

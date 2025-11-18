@@ -130,7 +130,7 @@ export default function DashboardPage() {
               )}
             </h3>
             <p className="text-center text-sm text-gray-500">
-              Bienvenue sur votre tableau de bord
+              Un bon café, un bon ami. Le reste peut attendre.
             </p>
           </div>
           <div className="mb-8 flex justify-center">
@@ -163,7 +163,7 @@ export default function DashboardPage() {
             <ActionButton
               label="Galerie de photos"
               icon={<Image className="h-5 w-5" />}
-              onClick={() => navigate('/gallery')}
+              onClick={() => navigate('/galerie')}
             />
           </div>
         </div>

@@ -43,7 +43,7 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
           src={
             coffee.image
               ? `${apiUrl}${coffee.image}`
-              : 'https://picsum.photos/800'
+              : '/images/coffee-placeholder.jpg'
           }
           alt={coffee.title}
           className="h-full w-full object-cover"

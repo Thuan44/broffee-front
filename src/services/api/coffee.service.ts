@@ -57,4 +57,8 @@ export const coffeeService = {
   async indexConnectedUsers(userId: string): Promise<User[]> {
     return apiClient.get<User[]>(`/users/connected/${userId}`);
   },
+
+  async indexImagesByUser(userId: string): Promise<string[]> {
+    return apiClient.get<string[]>(`/coffees/images/${userId}`);
+  },
 };
