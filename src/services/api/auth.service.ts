@@ -1,5 +1,9 @@
 import { apiClient } from './client';
-import type { LoginDto, RegisterDto, AuthResponse } from '@/types/api/auth.types';
+import type {
+  LoginDto,
+  RegisterDto,
+  AuthResponse,
+} from '@/types/api/auth.types';
 
 export const authService = {
   async login(credentials: LoginDto): Promise<AuthResponse> {
@@ -22,4 +26,3 @@ export const authService = {
     }
   },
 };
-

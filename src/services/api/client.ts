@@ -23,44 +23,39 @@ export class ApiClientError extends Error {
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
-  if (!response.ok) {
-    if (response.status === 401) {
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('auth_user');
-      window.location.replace('/connexion');
-      throw new ApiClientError('Non autorisé', 401);
-    }
-
-    let errorData: ApiError;
+  if (response.status === 401) {
+    let payload;
     try {
-      errorData = await response.json();
+      payload = await response.json();
     } catch {
-      errorData = {
-        message: response.statusText || 'Une erreur est survenue',
+      payload = { message: response.statusText || 'Non autorisé', status: 401 };
+    }
+    localStorage.clear();
+    throw new ApiClientError(payload.message, 401, payload.errors);
+  }
+
+  if (!response.ok) {
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      payload = {
+        message: response.statusText || 'Erreur',
         status: response.status,
       };
     }
-    throw new ApiClientError(
-      errorData.message,
-      errorData.status,
-      errorData.errors
-    );
+    throw new ApiClientError(payload.message, payload.status, payload.errors);
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
+  if (response.status === 204) return undefined as T;
 
-  const rawBody = await response.text();
-
-  if (!rawBody) {
-    return undefined as T;
-  }
+  const txt = await response.text();
+  if (!txt) return undefined as T;
 
   try {
-    return JSON.parse(rawBody) as T;
+    return JSON.parse(txt) as T;
   } catch {
-    return rawBody as unknown as T;
+    return txt as unknown as T;
   }
 }
 
