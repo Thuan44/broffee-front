@@ -15,7 +15,7 @@ export interface Coffee {
   summary?: string;
   complete_note?: string;
   rating?: number;
-  themes: Theme[];
+  theme: Theme[];
   user_one_id: string;
   user_two_id: string;
 }

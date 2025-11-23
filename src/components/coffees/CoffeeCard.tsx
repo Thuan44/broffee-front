@@ -58,9 +58,9 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
             </span>
           </div>
         )}
-        {coffee.themes && coffee.themes.length > 0 && (
+        {coffee.theme && coffee.theme.length > 0 && (
           <div className="absolute bottom-8 left-8 flex flex-wrap gap-8">
-            {coffee.themes.slice(0, 3).map((theme) => (
+            {coffee.theme.slice(0, 3).map((theme) => (
               <Badge
                 key={theme.id}
                 className="min-w-[50px] bg-white/95 text-black hover:bg-white"
