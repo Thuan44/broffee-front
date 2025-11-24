@@ -27,19 +27,19 @@ function formatTime(timeString: string): string {
 export default function CoffeeDetailPage() {
   const { id } = useParams();
   const [coffee, setCoffee] = useState<Coffee | null>(null);
-  const { getCoffeeById, isLoading, connectedUsers } = useCoffees();
+  const { getCoffeeById, isLoading, friends } = useCoffees();
   const [friend, setFriend] = useState<User | null>(null);
   const apiUrl = env.API_BASE_URL;
 
   useEffect(() => {
-    if (connectedUsers?.length > 0) {
-      const friend = connectedUsers.find(
+    if (friends?.length > 0) {
+      const friend = friends.find(
         (user: User) =>
           user.id === coffee?.user_one_id || user.id === coffee?.user_two_id
       );
       setFriend(friend || null);
     }
-  }, [connectedUsers, coffee]);
+  }, [friends, coffee]);
 
   useEffect(() => {
     if (!id) return;

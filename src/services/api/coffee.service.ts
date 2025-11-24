@@ -54,8 +54,8 @@ export const coffeeService = {
     return apiClient.get<Theme[]>(`/coffees/themes/${userId}`);
   },
 
-  async indexConnectedUsers(userId: string): Promise<User[]> {
-    return apiClient.get<User[]>(`/users/connected/${userId}`);
+  async indexFriends(userId: string): Promise<User[]> {
+    return apiClient.get<User[]>(`/users/friends/${userId}`);
   },
 
   async indexImagesByUser(userId: string): Promise<string[]> {

@@ -7,7 +7,7 @@ import { useAuthStore } from './stores/authStore';
 
 function App() {
   const { user } = useAuthStore();
-  const { loadThemes, themes, loadConnectedUsers, connectedUsers } =
+  const { loadThemes, themes, loadFriends, friends } =
     useCoffees();
   const { getUserStats, stats } = useAuthStore();
 
@@ -15,15 +15,15 @@ function App() {
     if (!user?.id) return;
 
     const hasThemes = themes.length > 0;
-    const hasConnections = connectedUsers.length > 0;
+    const hasFriends = friends.length > 0;
     const hasStats = stats !== null;
 
-    if (hasThemes && hasConnections && hasStats) return;
+    if (hasThemes && hasFriends && hasStats) return;
 
     const fetchUserContext = async () => {
       await Promise.all([
         hasThemes ? Promise.resolve() : loadThemes(user.id),
-        hasConnections ? Promise.resolve() : loadConnectedUsers(user.id),
+        hasFriends ? Promise.resolve() : loadFriends(user.id),
         getUserStats(),
       ]).catch((error) => {
         console.error(
@@ -34,7 +34,7 @@ function App() {
     };
 
     void fetchUserContext();
-  }, [user?.id, loadThemes, loadConnectedUsers, getUserStats]);
+  }, [user?.id, loadThemes, loadFriends, getUserStats]);
 
   return (
     <BrowserRouter>

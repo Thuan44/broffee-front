@@ -18,7 +18,7 @@ interface CoffeesState {
   page: number;
   limit: number;
   themes: { id: string; slug: string; name: string }[];
-  connectedUsers: User[];
+  friends: User[];
   getCoffeesByUser: (
     userId: string,
     options?: {
@@ -43,7 +43,7 @@ interface CoffeesState {
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
-  loadConnectedUsers: (userId: string) => Promise<User[] | null>;
+  loadFriends: (userId: string) => Promise<User[] | null>;
   getImagesByUser: (userId: string) => Promise<string[] | null>;
   images: string[];
   clearError: () => void;
@@ -58,7 +58,7 @@ const loadInitialState = () => {
     page: 1,
     limit: 9,
     themes: [],
-    connectedUsers: [],
+    friends: [],
     images: [],
   };
 };
@@ -208,15 +208,15 @@ export const useCoffeeStore = create<CoffeesState>()(
         }
       },
 
-      loadConnectedUsers: async (userId: string) => {
+      loadFriends: async (userId: string) => {
         set({ isLoading: true, error: null });
         try {
-          const users = await coffeeService.indexConnectedUsers(userId);
-          set({ connectedUsers: users, isLoading: false, error: null });
+          const friends = await coffeeService.indexFriends(userId);
+          set({ friends: friends, isLoading: false, error: null });
         } catch (error) {
           set({
             isLoading: false,
-            error: 'Erreur lors du chargement des utilisateurs connectés',
+            error: 'Erreur lors du chargement des amis',
           });
         }
       },

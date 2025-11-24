@@ -52,7 +52,7 @@ export default function AddCoffeePage() {
   });
   const {
     themes,
-    connectedUsers,
+    friends,
     addCoffee,
     updateCoffee,
     getCoffeeById,
@@ -298,7 +298,7 @@ export default function AddCoffeePage() {
                       <option value="" className="text-gray-500">
                         Sélectionnez un ami
                       </option>
-                      {connectedUsers?.map((friend: User) => (
+                      {friends?.map((friend: User) => (
                         <option key={friend.id} value={friend.id}>
                           {friend.username}
                         </option>
