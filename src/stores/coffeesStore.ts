@@ -17,7 +17,7 @@ interface CoffeesState {
   total: number;
   page: number;
   limit: number;
-  themes: { id: string; slug: string; name: string }[];
+  themes: Theme[];
   friends: User[];
   getCoffeesByUser: (
     userId: string,
@@ -44,6 +44,7 @@ interface CoffeesState {
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
   addFriend: (username: string) => Promise<User | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
+  createTheme: (data: { name: string; slug: string }) => Promise<Theme | null>;
   loadFriends: (userId: string) => Promise<User[] | null>;
   getImagesByUser: (userId: string) => Promise<string[] | null>;
   images: string[];
@@ -219,6 +220,25 @@ export const useCoffeeStore = create<CoffeesState>()(
             isLoading: false,
             error: 'Erreur lors du chargement des amis',
           });
+        }
+      },
+
+      // create a new theme
+      createTheme: async (data: { name: string; slug: string }) => {
+        set({ isLoading: true, error: null });
+        try {
+          const theme = await coffeeService.createTheme(data);
+          // append to current themes list
+          const current = get().themes || [];
+          set({ themes: [...current, theme], isLoading: false, error: null });
+          return theme;
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erreur lors de la création du thème';
+          set({ isLoading: false, error: message });
+          throw error;
         }
       },
 

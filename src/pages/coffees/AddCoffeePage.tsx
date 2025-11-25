@@ -36,6 +36,7 @@ import { useCoffees } from '@/hooks/useCoffees';
 import { useUploadImage } from '@/hooks/useUploadImage';
 import { useState, useEffect } from 'react';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import Dialog from '@/components/ui/dialog';
 
 export default function AddCoffeePage() {
   const { id } = useParams<{ id: string }>();
@@ -57,6 +58,7 @@ export default function AddCoffeePage() {
     updateCoffee,
     getCoffeeById,
     deleteCoffee,
+    createTheme,
     isLoading,
     error,
   } = useCoffees();
@@ -70,6 +72,11 @@ export default function AddCoffeePage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [coffeeToDeleteId, setCoffeeToDeleteId] = useState<string | null>(null);
   const [isDeletingCoffee, setIsDeletingCoffee] = useState(false);
+  const [isAddThemeOpen, setIsAddThemeOpen] = useState(false);
+  const [themeName, setThemeName] = useState('');
+  const [themeSlug, setThemeSlug] = useState('');
+  const [themeError, setThemeError] = useState<string | null>(null);
+  const [isCreatingTheme, setIsCreatingTheme] = useState(false);
   const {
     selectedImage,
     imageError,
@@ -462,8 +469,9 @@ export default function AddCoffeePage() {
                         type="button"
                         variant="ghost"
                         size="sm"
-                        disabled
                         className="flex items-center justify-center p-0"
+                        onClick={() => setIsAddThemeOpen(true)}
+                        disabled={user?.roles !== 'ADMIN'}
                       >
                         <Plus className="size-5" />
                       </Button>
@@ -559,6 +567,109 @@ export default function AddCoffeePage() {
                     </Button>
                   </div>
                 </div>
+                <Dialog
+                  open={isAddThemeOpen}
+                  title="Ajouter un thème"
+                  onClose={() => {
+                    setIsAddThemeOpen(false);
+                    setThemeName('');
+                    setThemeSlug('');
+                    setThemeError(null);
+                  }}
+                  footer={
+                    <div className="flex gap-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setIsAddThemeOpen(false);
+                          setThemeName('');
+                          setThemeSlug('');
+                          setThemeError(null);
+                        }}
+                      >
+                        Annuler
+                      </Button>
+                      <Button
+                        variant="primary"
+                        onClick={async () => {
+                          setThemeError(null);
+                          if (!themeName.trim()) {
+                            setThemeError('Le nom du thème est requis.');
+                            return;
+                          }
+
+                          if (!/^[a-z]+$/.test(themeSlug)) {
+                            setThemeError(
+                              'Le slug doit contenir uniquement des lettres minuscules (a-z) sans espaces.'
+                            );
+                            return;
+                          }
+
+                          setIsCreatingTheme(true);
+                          try {
+                            const newTheme = await createTheme({
+                              name: themeName.trim(),
+                              slug: themeSlug.trim(),
+                            });
+                            if (newTheme) {
+                              // add the newly created theme to selectedThemes
+                              setSelectedThemes((prev) => [
+                                ...prev,
+                                Number(newTheme.id),
+                              ]);
+                              setIsAddThemeOpen(false);
+                              setThemeName('');
+                              setThemeSlug('');
+                              setThemeError(null);
+                            }
+                          } catch (err) {
+                            setThemeError(
+                              err instanceof Error
+                                ? err.message
+                                : 'Erreur lors de la création du thème'
+                            );
+                          } finally {
+                            setIsCreatingTheme(false);
+                          }
+                        }}
+                        disabled={isCreatingTheme}
+                      >
+                        {isCreatingTheme ? 'Création...' : 'Créer'}
+                      </Button>
+                    </div>
+                  }
+                >
+                  <div className="flex flex-col gap-4">
+                    <div>
+                      <Label htmlFor="theme_name">Nom du thème</Label>
+                      <Input
+                        id="theme_name"
+                        value={themeName}
+                        onChange={(e) => setThemeName(e.target.value)}
+                        placeholder="Ex: Voyage"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="theme_slug">Slug</Label>
+                      <Input
+                        id="theme_slug"
+                        value={themeSlug}
+                        onChange={(e) => setThemeSlug(e.target.value)}
+                        placeholder="Ex: voyage"
+                      />
+                      <p className="mt-1 text-sm text-gray-400">
+                        Le slug ne doit contenir que des lettres minuscules
+                        (a-z), sans espaces ni caractères spéciaux.
+                      </p>
+                      {themeError && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {themeError}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </Dialog>
               </>
             )}
 

@@ -68,4 +68,8 @@ export const coffeeService = {
   async indexImagesByUser(userId: string): Promise<string[]> {
     return apiClient.get<string[]>(`/coffees/images/${userId}`);
   },
+
+  async createTheme(data: { name: string; slug: string }): Promise<Theme> {
+    return apiClient.post<Theme>('/coffees/themes', data);
+  },
 };
