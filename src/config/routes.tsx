@@ -13,6 +13,7 @@ const CoffeeListingPage = lazy(
 const CoffeeDetailPage = lazy(
   () => import('../pages/coffees/CoffeeDetailPage')
 );
+const UsersPage = lazy(() => import('../pages/users/UsersPage'));
 // const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
 // const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
@@ -120,6 +121,15 @@ export const routes: RouteConfig[] = [
     layout: 'default',
     title: 'Galerie',
     description: 'Galerie de photos des cafés',
+  },
+  {
+    path: '/amis',
+    component: UsersPage,
+    props: {},
+    isProtected: true,
+    layout: 'default',
+    title: 'Mes amis',
+    description: "Liste des amis de l'utilisateur connecté",
   },
   // {
   //   path: '/settings',

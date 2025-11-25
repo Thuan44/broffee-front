@@ -55,6 +55,9 @@ export function Header({ title, showBack, actions }: HeaderProps) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => navigate('/amis')}>
+                  <span>Mes amis</span>
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout}>
                   <span>Déconnexion</span>
                 </DropdownMenuItem>
