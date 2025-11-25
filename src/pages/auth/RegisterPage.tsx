@@ -15,10 +15,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Layout } from '@/components/layout/Layout';
-import { Lock } from 'lucide-react';
 
 export default function RegisterPage() {
-  const navigate = useNavigate();
   const {
     register: registerUser,
     isLoading,
@@ -26,6 +24,7 @@ export default function RegisterPage() {
     clearError,
   } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
   const {
     register,
@@ -37,13 +36,10 @@ export default function RegisterPage() {
 
   const onSubmit = async (data: RegisterFormData) => {
     clearError();
-    try {
-      // TODO: Implement registration
-      // await registerUser(data);
-      // navigate('/');
-    } catch (err) {
-      // Error is handled by the store
-    }
+    await registerUser(data);
+    setSuccessMessage(
+      'Inscription réussie ! Vous pouvez maintenant vous connecter.'
+    );
   };
 
   return (
@@ -69,14 +65,6 @@ export default function RegisterPage() {
                 onSubmit={handleSubmit(onSubmit)}
                 className="relative flex cursor-not-allowed flex-col gap-16"
               >
-                <div className="absolute top-1/2 left-1/2 z-20 flex h-[calc(100%+30px)] w-[calc(100%+30px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-black/60 backdrop-blur-[2px]">
-                  <div className="flex flex-col items-center gap-8">
-                    <Lock className="size-5 text-white" />
-                    <p className="text-center text-sm text-white">
-                      Cette fonctionnalité n'est pas encore disponible
-                    </p>
-                  </div>
-                </div>
                 {error && (
                   <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                     {error}
@@ -84,18 +72,18 @@ export default function RegisterPage() {
                 )}
 
                 <div>
-                  <Label htmlFor="name">Nom</Label>
+                  <Label htmlFor="email">Email</Label>
                   <Input
-                    id="name"
+                    id="email"
                     type="text"
-                    placeholder="Votre nom"
-                    autoComplete="name"
-                    {...register('name')}
-                    className={errors.name ? 'border-red-500' : ''}
+                    placeholder="Votre adresse email"
+                    autoComplete="email"
+                    {...register('email')}
+                    className={errors.email ? 'border-red-500' : ''}
                   />
-                  {errors.name && (
+                  {errors.email && (
                     <p className="text-sm text-red-600">
-                      {errors.name.message}
+                      {errors.email.message}
                     </p>
                   )}
                 </div>
@@ -143,10 +131,16 @@ export default function RegisterPage() {
                   )}
                 </div>
 
-                <Button type="submit" className="w-full" disabled>
+                <Button type="submit" className="w-full">
                   {isLoading ? 'Inscription...' : "S'inscrire"}
                 </Button>
               </form>
+
+              {successMessage && (
+                <div className="mt-4 rounded-md bg-green-50 p-3 text-sm text-green-800">
+                  {successMessage}
+                </div>
+              )}
 
               <div className="mt-6 text-center text-sm">
                 <span className="text-gray-600">Déjà un compte ? </span>

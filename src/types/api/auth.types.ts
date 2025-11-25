@@ -8,7 +8,7 @@ export interface LoginDto {
 export interface RegisterDto {
   username: string;
   password: string;
-  name: string;
+  email: string;
 }
 
 export interface AuthResponse {

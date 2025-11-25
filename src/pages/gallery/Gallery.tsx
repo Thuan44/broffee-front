@@ -28,23 +28,31 @@ export default function Gallery() {
               l’amitié.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
-            {images.map(
-              (image: string) =>
-                image && (
-                  <div
-                    key={image}
-                    className="h-[300px] w-full overflow-hidden rounded-md lg:h-[450px]"
-                  >
-                    <img
-                      src={apiUrl + image}
-                      alt="Galerie"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                )
-            )}
-          </div>
+          {images?.length > 0 && (
+            <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3">
+              {images.map(
+                (image: string) =>
+                  image && (
+                    <div
+                      key={image}
+                      className="h-[300px] w-full overflow-hidden rounded-md lg:h-[450px]"
+                    >
+                      <img
+                        src={apiUrl + image}
+                        alt="Galerie"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )
+              )}
+            </div>
+          )}
+          {images?.length === 0 && (
+            <p className="text-center text-gray-500">
+              Aucune image de café disponible. Ajoutez des cafés avec des images
+              pour les voir ici.
+            </p>
+          )}
         </div>
       </div>
     </Layout>

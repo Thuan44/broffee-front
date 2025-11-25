@@ -16,7 +16,9 @@ export const registerSchema = z.object({
   password: z
     .string()
     .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
-  name: z.string().min(2, 'Le nom doit contenir au moins 2 caractères'),
+  email: z
+    .email("L'adresse e-mail est invalide")
+    .min(1, "L'adresse e-mail est requise"),
 });
 
 export const coffeeGeneralInfoSchema = z
