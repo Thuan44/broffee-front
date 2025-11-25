@@ -42,6 +42,7 @@ interface CoffeesState {
   isLoading: boolean;
   error: string | null;
   addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
+  addFriend: (username: string) => Promise<User | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
   loadFriends: (userId: string) => Promise<User[] | null>;
   getImagesByUser: (userId: string) => Promise<string[] | null>;
@@ -225,12 +226,38 @@ export const useCoffeeStore = create<CoffeesState>()(
         set({ isLoading: true, error: null });
         try {
           const images = await coffeeService.indexImagesByUser(userId);
-          set({ images: images.data, isLoading: false, error: null });
+          set({ images: images, isLoading: false, error: null });
         } catch (error) {
           set({
             isLoading: false,
             error: 'Erreur lors du chargement des images',
           });
+        }
+      },
+
+      addFriend: async (username: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          const { user } = useAuthStore.getState();
+          if (!user) throw new Error('Utilisateur non connecté');
+
+          // send create friend request with username in payload (friendUsername)
+          const created = await coffeeService.createFriend(user.id, {
+            friendUsername: username,
+          });
+
+          // refresh friend list
+          await get().loadFriends(user.id);
+
+          set({ isLoading: false, error: null });
+          return created;
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : "Erreur lors de l'ajout de l'ami";
+          set({ isLoading: false, error: message });
+          throw error;
         }
       },
 

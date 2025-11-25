@@ -5,6 +5,7 @@ export function useCoffees() {
     coffeesByUser,
     getCoffeesByUser,
     addCoffee,
+    addFriend,
     updateCoffee,
     getCoffeeById,
     loadThemes,
@@ -39,5 +40,6 @@ export function useCoffees() {
     friends,
     getImagesByUser,
     images,
+    addFriend,
   };
 }

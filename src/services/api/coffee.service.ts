@@ -58,6 +58,13 @@ export const coffeeService = {
     return apiClient.get<User[]>(`/users/friends/${userId}`);
   },
 
+  async createFriend(
+    userId: string,
+    data: { friendUsername: string }
+  ): Promise<User> {
+    return apiClient.post<User>(`/users/friends/${userId}`, data);
+  },
+
   async indexImagesByUser(userId: string): Promise<string[]> {
     return apiClient.get<string[]>(`/coffees/images/${userId}`);
   },
