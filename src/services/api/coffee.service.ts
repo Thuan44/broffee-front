@@ -38,12 +38,14 @@ export const coffeeService = {
     return apiClient.get<Coffee>(`/coffees/${id}`);
   },
 
-  async create(data: AddCoffeRequest): Promise<Coffee> {
-    return apiClient.post<Coffee>('/coffees', data);
+  async create(data: AddCoffeRequest | FormData): Promise<Coffee> {
+    const isForm = data instanceof FormData;
+    return apiClient.post<Coffee>('/coffees', data as unknown as unknown, isForm);
   },
 
-  async update(id: string, data: UpdateCoffeRequest): Promise<Coffee> {
-    return apiClient.patch<Coffee>(`/coffees/${id}`, data);
+  async update(id: string, data: UpdateCoffeRequest | FormData): Promise<Coffee> {
+    const isForm = data instanceof FormData;
+    return apiClient.patch<Coffee>(`/coffees/${id}`, data as unknown as unknown, isForm);
   },
 
   async delete(id: string): Promise<void> {

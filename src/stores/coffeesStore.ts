@@ -36,12 +36,12 @@ interface CoffeesState {
   getCoffeeById: (id: string) => Promise<Coffee | null>;
   updateCoffee: (
     id: string,
-    data: UpdateCoffeRequest
+    data: UpdateCoffeRequest | FormData
   ) => Promise<Coffee | null>;
   deleteCoffee: (id: string) => Promise<void>;
   isLoading: boolean;
   error: string | null;
-  addCoffee: (data: AddCoffeRequest) => Promise<Coffee | null>;
+  addCoffee: (data: AddCoffeRequest | FormData) => Promise<Coffee | null>;
   addFriend: (username: string) => Promise<User | null>;
   loadThemes: (userId: string) => Promise<Theme[] | null>;
   createTheme: (data: { name: string; slug: string }) => Promise<Theme | null>;
@@ -146,7 +146,9 @@ export const useCoffeeStore = create<CoffeesState>()(
         }
       },
 
-      addCoffee: async (data: AddCoffeRequest): Promise<Coffee | null> => {
+      addCoffee: async (
+        data: AddCoffeRequest | FormData
+      ): Promise<Coffee | null> => {
         set({ isLoading: true, error: null });
         try {
           const coffee = await coffeeService.create(data);
@@ -165,7 +167,7 @@ export const useCoffeeStore = create<CoffeesState>()(
 
       updateCoffee: async (
         id: string,
-        data: UpdateCoffeRequest
+        data: UpdateCoffeRequest | FormData
       ): Promise<Coffee | null> => {
         set({ isLoading: true, error: null });
         try {

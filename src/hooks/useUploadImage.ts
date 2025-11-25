@@ -10,7 +10,6 @@ interface UseUploadImageReturn {
   imageError: string | null;
   imagePreview: string | null;
   handleImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  convertImageToBase64: (file: File) => Promise<string>;
   resetImage: () => void;
 }
 
@@ -69,18 +68,6 @@ export function useUploadImage(
     reader.readAsDataURL(file);
   };
 
-  const convertImageToBase64 = async (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64String = reader.result as string;
-        resolve(base64String);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
-
   const resetImage = () => {
     setSelectedImage(null);
     setImagePreview(null);
@@ -92,7 +79,6 @@ export function useUploadImage(
     imageError,
     imagePreview,
     handleImageChange,
-    convertImageToBase64,
     resetImage,
   };
 }

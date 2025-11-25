@@ -1,4 +1,5 @@
 import { env } from '@/config/env';
+import { is } from 'zod/locales';
 
 export interface ApiError {
   message: string;
@@ -59,11 +60,13 @@ async function handleResponse<T>(response: Response): Promise<T> {
   }
 }
 
-function getAuthHeaders(): HeadersInit {
+function getAuthHeaders(isFormData = false): HeadersInit {
   const token = localStorage.getItem('auth_token');
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
-  };
+  const headers: HeadersInit = isFormData
+    ? {}
+    : {
+        'Content-Type': 'application/json',
+      };
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -81,11 +84,19 @@ export const apiClient = {
     return handleResponse<T>(response);
   },
 
-  async post<T>(endpoint: string, data?: unknown): Promise<T> {
+  async post<T>(
+    endpoint: string,
+    data?: unknown,
+    isFormData = false
+  ): Promise<T> {
     const response = await fetch(`${env.API_BASE_URL}${endpoint}`, {
       method: 'POST',
-      headers: getAuthHeaders(),
-      body: data ? JSON.stringify(data) : undefined,
+      headers: isFormData ? getAuthHeaders(true) : getAuthHeaders(),
+      body: data
+        ? isFormData
+          ? (data as FormData)
+          : JSON.stringify(data)
+        : undefined,
     });
     return handleResponse<T>(response);
   },
@@ -99,11 +110,19 @@ export const apiClient = {
     return handleResponse<T>(response);
   },
 
-  async patch<T>(endpoint: string, data?: unknown): Promise<T> {
+  async patch<T>(
+    endpoint: string,
+    data?: unknown,
+    isFormData = false
+  ): Promise<T> {
     const response = await fetch(`${env.API_BASE_URL}${endpoint}`, {
       method: 'PATCH',
-      headers: getAuthHeaders(),
-      body: data ? JSON.stringify(data) : undefined,
+      headers: isFormData ? getAuthHeaders(true) : getAuthHeaders(),
+      body: data
+        ? isFormData
+          ? (data as FormData)
+          : JSON.stringify(data)
+        : undefined,
     });
     return handleResponse<T>(response);
   },

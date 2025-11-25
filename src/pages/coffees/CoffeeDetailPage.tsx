@@ -89,6 +89,14 @@ export default function CoffeeDetailPage() {
     ));
   };
 
+  const getImageUrl = (imagePath: string) => {
+    const envMode = env.ENV;
+    if (imagePath.startsWith('http') || imagePath.startsWith('/')) {
+      return imagePath;
+    }
+    return envMode === 'production' ? imagePath : `${apiUrl}/${imagePath}`;
+  };
+
   return (
     <Layout>
       <div className="flex flex-col">
@@ -126,7 +134,7 @@ export default function CoffeeDetailPage() {
           <img
             src={
               coffee.image
-                ? `${apiUrl}${coffee.image}`
+                ? getImageUrl(coffee.image)
                 : 'https://picsum.photos/800'
             }
             alt={coffee.title}

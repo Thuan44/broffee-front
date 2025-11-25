@@ -33,6 +33,14 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
     ));
   };
 
+  const getImageUrl = (imagePath: string) => {
+    const envMode = env.ENV;
+    if (imagePath.startsWith('http') || imagePath.startsWith('/')) {
+      return imagePath;
+    }
+    return envMode === 'production' ? imagePath : `${apiUrl}/${imagePath}`;
+  };
+
   return (
     <Link
       to={`/cafe/${coffee.id}`}
@@ -42,7 +50,7 @@ export function CoffeeCard({ coffee }: CoffeeCardProps) {
         <img
           src={
             coffee.image
-              ? `${apiUrl}${coffee.image}`
+              ? getImageUrl(coffee.image)
               : '/images/coffee-placeholder.jpg'
           }
           alt={coffee.title}

@@ -40,7 +40,7 @@ export interface AddCoffeRequest {
   complete_note?: string;
   rating?: number;
   theme_ids?: number[];
-  image?: string;
+  image?: File | string;
 }
 
 export interface UpdateCoffeRequest {
@@ -55,5 +55,5 @@ export interface UpdateCoffeRequest {
   complete_note?: string;
   rating?: number;
   theme_ids?: number[];
-  image?: string;
+  image?: File | string;
 }

@@ -77,13 +77,8 @@ export default function AddCoffeePage() {
   const [themeSlug, setThemeSlug] = useState('');
   const [themeError, setThemeError] = useState<string | null>(null);
   const [isCreatingTheme, setIsCreatingTheme] = useState(false);
-  const {
-    selectedImage,
-    imageError,
-    imagePreview,
-    handleImageChange,
-    convertImageToBase64,
-  } = useUploadImage();
+  const { selectedImage, imageError, imagePreview, handleImageChange } =
+    useUploadImage();
 
   useEffect(() => {
     if (isEditMode && id && user) {
@@ -122,49 +117,70 @@ export default function AddCoffeePage() {
     const values = getValues();
 
     if (isEditMode && id) {
-      const params: UpdateCoffeRequest = {
-        title: values.title,
-        location: values.location,
-        date: values.date,
-        start_time: values.start_time,
-        end_time: values.end_time,
-        summary: values.summary,
-        user_one_id: values.friend_id,
-        user_two_id: user.id,
-      };
+      const formData = new FormData();
+      formData.append('title', values.title);
+      formData.append('location', values.location);
+      formData.append('date', values.date);
+      formData.append('start_time', values.start_time);
+      formData.append('end_time', values.end_time);
+      formData.append('summary', values.summary);
+      formData.append('user_one_id', values.friend_id);
+      formData.append('user_two_id', user.id);
 
       if (includeStep2Data) {
-        params.complete_note = completeNote || undefined;
-        params.rating = rating > 0 ? rating : undefined;
-        params.theme_ids =
-          selectedThemes.length > 0 ? selectedThemes : undefined;
+        if (completeNote) {
+          formData.append('complete_note', completeNote);
+        }
+
+        if (rating > 0) {
+          formData.append('rating', rating.toString());
+        }
+
+        if (selectedThemes.length > 0) {
+          selectedThemes.forEach((themeId) =>
+            formData.append('theme_ids[]', themeId.toString())
+          );
+        }
+
+        if (selectedImage) {
+          formData.append('image', selectedImage);
+        }
+
+        const updatedCoffee = await updateCoffee(id, formData);
+        return updatedCoffee;
       }
 
       const updatedCoffee = await updateCoffee(id, params);
       return updatedCoffee;
     } else {
-      const params: AddCoffeRequest = {
-        title: values.title,
-        location: values.location,
-        date: values.date,
-        start_time: values.start_time,
-        end_time: values.end_time,
-        summary: values.summary,
-        user_one_id: values.friend_id,
-        user_two_id: user.id,
-      };
+      const formData = new FormData();
+      formData.append('title', values.title);
+      formData.append('location', values.location);
+      formData.append('date', values.date);
+      formData.append('start_time', values.start_time);
+      formData.append('end_time', values.end_time);
+      formData.append('summary', values.summary);
+      formData.append('user_one_id', values.friend_id);
+      formData.append('user_two_id', user.id);
 
       if (includeStep2Data) {
-        params.complete_note = completeNote || undefined;
-        params.rating = rating > 0 ? rating : undefined;
-        params.theme_ids =
-          selectedThemes.length > 0 ? selectedThemes : undefined;
+        if (completeNote) {
+          formData.append('complete_note', completeNote);
+        }
+        if (rating > 0) {
+          formData.append('rating', rating.toString());
+        }
+        if (selectedThemes.length > 0) {
+          selectedThemes.forEach((themeId) =>
+            formData.append('theme_ids[]', themeId.toString())
+          );
+        }
         if (selectedImage) {
-          params.image = await convertImageToBase64(selectedImage);
+          formData.append('image', selectedImage);
         }
       }
 
-      const newCoffee = await addCoffee(params);
+      const newCoffee = await addCoffee(formData);
       return newCoffee;
     }
   };
