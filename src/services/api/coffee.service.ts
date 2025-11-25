@@ -40,20 +40,31 @@ export const coffeeService = {
 
   async create(data: AddCoffeRequest | FormData): Promise<Coffee> {
     const isForm = data instanceof FormData;
-    return apiClient.post<Coffee>('/coffees', data as unknown as unknown, isForm);
+    return apiClient.post<Coffee>(
+      '/coffees',
+      data as unknown as unknown,
+      isForm
+    );
   },
 
-  async update(id: string, data: UpdateCoffeRequest | FormData): Promise<Coffee> {
+  async update(
+    id: string,
+    data: UpdateCoffeRequest | FormData
+  ): Promise<Coffee> {
     const isForm = data instanceof FormData;
-    return apiClient.patch<Coffee>(`/coffees/${id}`, data as unknown as unknown, isForm);
+    return apiClient.patch<Coffee>(
+      `/coffees/${id}`,
+      data as unknown as unknown,
+      isForm
+    );
   },
 
   async delete(id: string): Promise<void> {
     return apiClient.delete<void>(`/coffees/${id}`);
   },
 
-  async indexThemes(userId: string): Promise<Theme[]> {
-    return apiClient.get<Theme[]>(`/coffees/themes/${userId}`);
+  async indexThemes(): Promise<Theme[]> {
+    return apiClient.get<Theme[]>(`/coffees/themes`);
   },
 
   async indexFriends(userId: string): Promise<User[]> {

@@ -43,7 +43,7 @@ interface CoffeesState {
   error: string | null;
   addCoffee: (data: AddCoffeRequest | FormData) => Promise<Coffee | null>;
   addFriend: (username: string) => Promise<User | null>;
-  loadThemes: (userId: string) => Promise<Theme[] | null>;
+  loadThemes: () => Promise<Theme[] | null>;
   createTheme: (data: { name: string; slug: string }) => Promise<Theme | null>;
   loadFriends: (userId: string) => Promise<User[] | null>;
   getImagesByUser: (userId: string) => Promise<string[] | null>;
@@ -199,10 +199,10 @@ export const useCoffeeStore = create<CoffeesState>()(
         }
       },
 
-      loadThemes: async (userId: string) => {
+      loadThemes: async () => {
         set({ isLoading: true, error: null });
         try {
-          const themes = await coffeeService.indexThemes(userId);
+          const themes = await coffeeService.indexThemes();
           set({ themes, isLoading: false, error: null });
         } catch (error) {
           set({

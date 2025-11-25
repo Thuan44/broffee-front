@@ -7,8 +7,7 @@ import { useAuthStore } from './stores/authStore';
 
 function App() {
   const { user } = useAuthStore();
-  const { loadThemes, themes, loadFriends, friends } =
-    useCoffees();
+  const { loadThemes, themes, loadFriends, friends } = useCoffees();
   const { getUserStats, stats } = useAuthStore();
 
   useEffect(() => {
@@ -22,7 +21,7 @@ function App() {
 
     const fetchUserContext = async () => {
       await Promise.all([
-        hasThemes ? Promise.resolve() : loadThemes(user.id),
+        hasThemes ? Promise.resolve() : loadThemes(),
         hasFriends ? Promise.resolve() : loadFriends(user.id),
         getUserStats(),
       ]).catch((error) => {
