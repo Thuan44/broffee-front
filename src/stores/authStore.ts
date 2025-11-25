@@ -4,6 +4,7 @@ import { authService } from '@/services/api/auth.service';
 import { userService } from '@/services/api/user.service';
 import type { User, UserStats } from '@/types/api/user.types';
 import type { RegisterDto } from '@/types/api/auth.types';
+import { useCoffeeStore } from './coffeesStore';
 
 interface AuthState {
   user: User | null;
@@ -114,6 +115,7 @@ export const useAuthStore = create<AuthState>()(
         });
         localStorage.removeItem('auth_token');
         localStorage.removeItem('auth_user');
+        useCoffeeStore.getState().resetState();
         set({
           user: null,
           token: null,

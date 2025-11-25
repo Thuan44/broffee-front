@@ -20,6 +20,7 @@ function App() {
     if (hasThemes && hasFriends && hasStats) return;
 
     const fetchUserContext = async () => {
+      console.log("Chargement des données de l'utilisateur...");
       await Promise.all([
         hasThemes ? Promise.resolve() : loadThemes(),
         hasFriends ? Promise.resolve() : loadFriends(user.id),

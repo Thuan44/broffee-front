@@ -49,6 +49,7 @@ interface CoffeesState {
   getImagesByUser: (userId: string) => Promise<string[] | null>;
   images: string[];
   clearError: () => void;
+  resetState: () => void;
 }
 
 // Load initial state from localStorage
@@ -73,6 +74,10 @@ export const useCoffeeStore = create<CoffeesState>()(
       ...initialState,
       isLoading: false,
       error: null,
+
+      resetState: () => {
+        set({ ...initialState, isLoading: false, error: null });
+      },
 
       getCoffeesByUser: async (
         userId: string,
