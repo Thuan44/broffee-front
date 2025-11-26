@@ -25,4 +25,8 @@ export const authService = {
       // Ignore errors on logout
     }
   },
+
+  async sendPasswordResetEmail(email: string): Promise<void> {
+    return apiClient.post('/auth/forgot-password', { email });
+  },
 };
