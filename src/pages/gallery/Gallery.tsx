@@ -1,13 +1,12 @@
 import { Layout } from '@/components/layout/Layout';
 import { useCoffees } from '@/hooks/useCoffees';
-import { env } from '@/config/env';
+import { getImageUrl } from '@/lib/utils';
 import { useAuthStore } from '@/stores/authStore';
 import { useEffect, useState } from 'react';
 
 export default function Gallery() {
   const { getImagesByUser, images } = useCoffees();
   const { user } = useAuthStore();
-  const apiUrl = env.API_BASE_URL;
 
   useEffect(() => {
     const fetchImages = async () => {
@@ -38,7 +37,7 @@ export default function Gallery() {
                       className="h-[300px] w-full overflow-hidden rounded-md lg:h-[450px]"
                     >
                       <img
-                        src={apiUrl + image}
+                        src={getImageUrl(image)}
                         alt="Galerie"
                         className="h-full w-full object-cover"
                       />

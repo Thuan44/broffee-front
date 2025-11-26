@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { Coffee } from '@/types/api/coffee.types';
 import { CustomLink } from '@/components/ui/custom-link';
 import { User } from '@/types/api/user.types';
-import { env } from '@/config/env';
+import { getImageUrl } from '@/lib/utils';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -29,7 +29,6 @@ export default function CoffeeDetailPage() {
   const [coffee, setCoffee] = useState<Coffee | null>(null);
   const { getCoffeeById, isLoading, friends } = useCoffees();
   const [friend, setFriend] = useState<User | null>(null);
-  const apiUrl = env.API_BASE_URL;
 
   useEffect(() => {
     if (friends?.length > 0) {
@@ -89,14 +88,6 @@ export default function CoffeeDetailPage() {
     ));
   };
 
-  const getImageUrl = (imagePath: string) => {
-    const envMode = env.ENV;
-    if (imagePath.startsWith('http') || imagePath.startsWith('/')) {
-      return imagePath;
-    }
-    return envMode === 'production' ? imagePath : `${apiUrl}/${imagePath}`;
-  };
-
   return (
     <Layout>
       <div className="flex flex-col">
@@ -117,9 +108,9 @@ export default function CoffeeDetailPage() {
               </>
             )}
             <div>
-              {coffee.themes && coffee.themes.length > 0 && (
+              {coffee.theme && coffee.theme.length > 0 && (
                 <div className="flex flex-wrap gap-8">
-                  {coffee.themes.map((theme) => (
+                  {coffee.theme.map((theme) => (
                     <Badge
                       key={theme.id}
                       className="min-w-[50px] border border-gray-200 bg-white/95 text-black hover:bg-white"
