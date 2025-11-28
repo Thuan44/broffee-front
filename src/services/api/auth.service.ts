@@ -26,6 +26,10 @@ export const authService = {
     }
   },
 
+  async sendPasswordResetEmail(email: string): Promise<void> {
+    return apiClient.post('/auth/forgot-password', { email });
+  },
+
   async resetPassword(
     token: string,
     newPassword: string

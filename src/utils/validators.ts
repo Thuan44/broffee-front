@@ -21,6 +21,13 @@ export const registerSchema = z.object({
     .min(1, "L'adresse e-mail est requise"),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z
+    .string()
+    .email("L'adresse e-mail est invalide")
+    .min(1, "L'adresse e-mail est requise"),
+});
+
 export const resetPasswordSchema = z.object({
   new_password: z
     .string()
@@ -47,5 +54,6 @@ export const coffeeGeneralInfoSchema = z
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type RegisterFormData = z.infer<typeof registerSchema>;
+export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
 export type CoffeeGeneralInfoFormData = z.infer<typeof coffeeGeneralInfoSchema>;

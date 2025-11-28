@@ -1,6 +1,5 @@
 import { RouteObject } from 'react-router-dom';
 import { lazy } from 'react';
-import Gallery from '@/pages/gallery/Gallery';
 
 // Lazy loading des pages pour optimiser le bundle
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -15,7 +14,10 @@ const CoffeeDetailPage = lazy(
   () => import('../pages/coffees/CoffeeDetailPage')
 );
 const UsersPage = lazy(() => import('../pages/users/UsersPage'));
-// const GalleryPage = lazy(() => import('../pages/gallery/GalleryPage'));
+const Gallery = lazy(() => import('../pages/gallery/GalleryPage'));
+const ForgotPasswordPage = lazy(
+  () => import('../pages/auth/ForgotPasswordPage')
+);
 // const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
 /**
@@ -140,6 +142,15 @@ export const routes: RouteConfig[] = [
     layout: 'default',
     title: 'Mes amis',
     description: "Liste des amis de l'utilisateur connecté",
+  },
+  {
+    path: '/mot-de-passe-oublie',
+    component: ForgotPasswordPage,
+    props: {},
+    isProtected: false,
+    layout: 'default',
+    title: 'Mot de passe oublié',
+    description: 'Page pour demander la réinitialisation du mot de passe',
   },
   // {
   //   path: '/settings',

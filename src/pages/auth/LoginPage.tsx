@@ -112,7 +112,7 @@ export default function LoginPage() {
                 </div>
 
                 <Link
-                  to="/forgot-password"
+                  to="/mot-de-passe-oublie"
                   className="text-primary mt-[-8px] ml-auto text-sm hover:underline"
                 >
                   Mot de passe oublié ?

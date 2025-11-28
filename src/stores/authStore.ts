@@ -13,6 +13,7 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
+  sendPasswordResetEmail: (email: string) => Promise<void>;
   login: (username: string, password: string) => Promise<void>;
   register: (data: RegisterDto) => Promise<void>;
   logout: () => void;
@@ -156,6 +157,21 @@ export const useAuthStore = create<AuthState>()(
         if (!user) return;
         const response = await userService.getUserStats(user.id);
         set({ stats: response });
+      },
+
+      sendPasswordResetEmail: async (email: string) => {
+        set({ isLoading: true, error: null });
+        try {
+          await authService.sendPasswordResetEmail(email);
+          set({ isLoading: false });
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : "Erreur lors de l'envoi de l'email de réinitialisation";
+          set({ isLoading: false, error: message });
+          throw error;
+        }
       },
 
       clearError: () => {
