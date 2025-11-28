@@ -6,7 +6,7 @@ export const loginSchema = z.object({
     .min(3, "Le nom d'utilisateur doit contenir au moins 3 caractères"),
   password: z
     .string()
-    .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
+    .min(8, 'Le mot de passe doit contenir au moins 8 caractères'),
 });
 
 export const registerSchema = z.object({
@@ -15,7 +15,7 @@ export const registerSchema = z.object({
     .min(3, "Le nom d'utilisateur doit contenir au moins 3 caractères"),
   password: z
     .string()
-    .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
+    .min(8, 'Le mot de passe doit contenir au moins 8 caractères'),
   email: z
     .email("L'adresse e-mail est invalide")
     .min(1, "L'adresse e-mail est requise"),
