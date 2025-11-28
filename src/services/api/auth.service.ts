@@ -25,4 +25,14 @@ export const authService = {
       // Ignore errors on logout
     }
   },
+
+  async resetPassword(
+    token: string,
+    newPassword: string
+  ): Promise<{ message: string }> {
+    return apiClient.post<{ message: string }>('/auth/reset-password', {
+      token,
+      new_password: newPassword,
+    });
+  },
 };

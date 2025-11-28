@@ -5,6 +5,7 @@ import Gallery from '@/pages/gallery/Gallery';
 // Lazy loading des pages pour optimiser le bundle
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
+const ResetPasswordPage = lazy(() => import('../pages/auth/ResetPasswordPage'));
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
 const AddCoffeePage = lazy(() => import('../pages/coffees/AddCoffeePage'));
 const CoffeeListingPage = lazy(
@@ -57,6 +58,15 @@ export const routes: RouteConfig[] = [
     layout: 'minimal',
     title: 'Inscription',
     description: "Page d'inscription à l'application Broffee",
+  },
+  {
+    path: '/reset-password',
+    component: ResetPasswordPage,
+    props: {},
+    isProtected: false,
+    layout: 'minimal',
+    title: 'Réinitialisation du mot de passe',
+    description: 'Page de réinitialisation du mot de passe',
   },
 
   // Routes principales (protégées, layout par défaut)
