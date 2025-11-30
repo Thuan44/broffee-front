@@ -63,7 +63,7 @@ export default function RegisterPage() {
             <CardContent>
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="relative flex cursor-not-allowed flex-col gap-16"
+                className="relative flex flex-col gap-16"
               >
                 {error && (
                   <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
