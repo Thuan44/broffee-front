@@ -32,6 +32,9 @@ async function handleResponse<T>(response: Response): Promise<T> {
       payload = { message: response.statusText || 'Non autorisé', status: 401 };
     }
     localStorage.clear();
+    if (payload.message === 'Unauthorized') {
+      window.location.href = '/connexion';
+    }
     throw new ApiClientError(payload.message, 401, payload.errors);
   }
 
