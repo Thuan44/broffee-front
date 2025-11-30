@@ -18,6 +18,7 @@ const Gallery = lazy(() => import('../pages/gallery/GalleryPage'));
 const ForgotPasswordPage = lazy(
   () => import('../pages/auth/ForgotPasswordPage')
 );
+const AboutPage = lazy(() => import('../pages/AboutPage'));
 // const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 
 /**
@@ -151,6 +152,15 @@ export const routes: RouteConfig[] = [
     layout: 'default',
     title: 'Mot de passe oublié',
     description: 'Page pour demander la réinitialisation du mot de passe',
+  },
+  {
+    path: '/a-propos',
+    component: AboutPage,
+    props: {},
+    isProtected: false,
+    layout: 'default',
+    title: 'À propos',
+    description: "Page d'information sur l'application Broffee",
   },
   // {
   //   path: '/settings',

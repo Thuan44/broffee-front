@@ -41,7 +41,7 @@ export default function LoginPage() {
 
   return (
     <Layout headerProps={{ hide: true }}>
-      <div className="bg-background py-xl lg:px-xl flex min-h-screen items-center justify-center px-8">
+      <div className="bg-background flex min-h-screen items-center justify-center px-8 py-20 sm:px-6 lg:px-8">
         <div className="w-full max-w-sm">
           <div className="mb-6 flex justify-center">
             <img
